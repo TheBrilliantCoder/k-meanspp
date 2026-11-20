@@ -1,6 +1,6 @@
-# TÌM HIỂU THUẬT TOÁN K-MEANS++
+# TÌM HIỂU THUẬT TOÁN ADABOOST
 
-Dự án này giúp cả nhóm nắm vững cách thức hoạt động cốt lõi của thuật toán `k-means++`, 
+Dự án này giúp cả nhóm nắm vững cách thức hoạt động cốt lõi của thuật toán `AdaBoost`, 
 những bài toán mà thuật toán này giải quyết, các hạn chế còn tồn tại cũng như cách cài đặt chi tiết từ đầu.
 
 ## THÀNH VIÊN & PHÂN CÔNG
