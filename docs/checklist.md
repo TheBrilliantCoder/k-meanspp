@@ -57,14 +57,25 @@
 - [x] **Lựa chọn cách thực hiện:** Tự cài đặt từ đầu (from scratch) thuật toán `AdaBoost.M1`, `AdaBoost.M2`, bộ phân loại yếu `Find-Decile` (chia ngưỡng 10 phân vị trên từng đặc trưng) và `Bagging` bằng Python/NumPy, kết hợp `DecisionTreeClassifier` (Scikit-learn) làm đại diện thay thế có kiểm soát cho C4.5; tích hợp logging lên Weights & Biases.
 
 #### B. Chuẩn bị dữ liệu & Đường ống nạp tự động (Data Pipeline)
-- [ ] **Tự động hóa tải dữ liệu:** Viết script tự động tải dữ liệu từ các nguồn công khai (UCI / OpenML / Scikit-learn) phục vụ thực nghiệm.
-- [ ] **Tiền xử lý dữ liệu:** Thực hiện và mô tả rõ quy trình xử lý dữ liệu cho từng bộ dữ liệu.
+- [x] **Tự động hóa tải dữ liệu:** Viết script tự động tải dữ liệu từ các nguồn công khai (UCI / OpenML / Scikit-learn) phục vụ thực nghiệm.
+  - Hàm `load_dataset()` trong [datasets.py](../src/data/datasets.py) và [lệnh chạy](../src/README.md#chạy-từ-thư-mục-gốc-của-repo).
+  - Script đã tải và nạp đủ 13 bộ từ UCI và OpenML. Các lần chạy sau đọc lại tệp nguồn từ cache.
+- [x] **Tiền xử lý dữ liệu:** Thực hiện và mô tả rõ quy trình xử lý dữ liệu cho từng bộ dữ liệu.
+  - [datasets.py](../src/data/datasets.py) thực hiện và [bảng dữ liệu cho báo cáo](../src/README.md#dữ-liệu-dùng-cho-báo-cáo) mô tả cách xử lý từng bộ.
+  - Đã kiểm tra số mẫu, đặc trưng và lớp của cả 13 bộ. Pipeline tách `X` và `y`, bỏ ID khi có và biểu diễn giá trị thiếu bằng `None`. Khi mô hình cần điền thiếu hoặc mã hóa biến phân loại, tài liệu hướng dẫn khớp bước biến đổi trên tập train của từng lượt.
 
 #### C. Thiết lập môi trường, Siêu tham số & Tính tái lập
-- [ ] **Cấu hình thực nghiệm khớp bài báo:** Thiết lập siêu tham số, số vòng lặp và quy trình đánh giá khớp với bài báo (kèm giải trình nếu có điều chỉnh quy mô).
-- [ ] **Cố định hạt giống ngẫu nhiên (Reproducibility):** Thiết lập và ghi lại danh sách `random_seed` cố định để đảm bảo kết quả có thể tái lập hoàn toàn.
-- [ ] **Ghi nhận môi trường:** Thống kê cấu hình phần cứng, hệ điều hành, phiên bản thư viện vào file `requirements.txt` và báo cáo.
+- [x] **Cấu hình thực nghiệm khớp bài báo:** Thiết lập siêu tham số, số vòng lặp và quy trình đánh giá khớp với bài báo (kèm giải trình nếu có điều chỉnh quy mô).
+  - `ROUNDS` và `evaluation_splits()` trong [prepare_data.py](../src/experiments/prepare_data.py), cùng [mô tả cách đánh giá](../src/README.md#cách-chia-và-đo-kết-quả).
+  - Cấu hình đối chiếu chính đặt $T=100$. Hai bộ có test định sẵn dùng 20 lượt trên cùng cách chia. Các bộ còn lại dùng 10-fold cross-validation lặp 10 lần. Tài liệu ghi rõ phạm vi 12 bộ tái lập, Waveform mở rộng và các khác biệt khi đối chiếu bài báo.
+- [x] **Cố định hạt giống ngẫu nhiên (Reproducibility):** Thiết lập và ghi lại danh sách `random_seed` cố định để đảm bảo kết quả có thể tái lập hoàn toàn.
+  - `SEEDS` và `evaluation_splits()` trong [prepare_data.py](../src/experiments/prepare_data.py). JSON sinh tại `src/experiments/output/` lưu seed và chỉ số train/test.
+  - Chạy lại cho ra 13 JSON cấu hình giống hệt lần đầu. Đã kiểm tra 1.140 lượt chia có train và test không trùng chỉ số. Khi huấn luyện, mã mô hình cần dùng seed của từng lượt để tái lập kết quả mô hình.
+- [x] **Ghi nhận môi trường:** Thống kê cấu hình phần cứng, hệ điều hành, phiên bản thư viện vào file `requirements.txt` và báo cáo.
+  - Đã kiểm tra pipeline trên Windows 11 x64 với Python 3.14.6, Intel Core Ultra 7 155H và 31,37 GiB RAM theo hệ điều hành. [Thông tin môi trường](../src/README.md#môi-trường-và-kiểm-tra)
+  - Pipeline dùng thư viện chuẩn Python. [requirements.txt](../src/requirements.txt) ghi phiên bản đã kiểm tra và yêu cầu tối thiểu. Script xuất `environment.json` với thông tin môi trường của máy chạy.
 - [ ] **Tích hợp công cụ quản lý thực nghiệm (optional):** Kết nối công cụ theo dõi thực nghiệm (như Weights & Biases) để tự động log các chỉ số và biểu đồ quá trình chạy.
+  - Weights & Biases là tùy chọn và chưa được tích hợp.
 
 ### 1.2.2. Phân tích kỹ thuật từ mã nguồn
 - [ ] Hoàn thiện *Cài đặt thuật toán* và các mô-đun liên quan.
