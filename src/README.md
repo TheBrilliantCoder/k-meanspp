@@ -63,3 +63,22 @@ Pipeline chuẩn hóa định dạng mà không ước lượng tham số từ d
 Đã kiểm tra pipeline trên Windows 11 x64 (build 26300), Python 3.14.6, Intel Core Ultra 7 155H (16 nhân, 22 luồng logic) và 31,37 GiB RAM theo hệ điều hành. Pipeline chỉ dùng thư viện chuẩn đi kèm Python 3.14.6, nên `requirements.txt` không có gói bên ngoài cần cài. Script sinh `environment.json` để ghi Python, hệ điều hành, kiến trúc, CPU và số luồng logic của máy chạy.
 
 Đã tải và nạp đủ 13 bộ, sau đó chạy lại từ cache và đối chiếu SHA-256 của cả 13 tệp cấu hình. Đã kiểm tra 1.140 lượt chia, gồm đủ mẫu và không trùng train/test, với mỗi mẫu được dùng làm test đúng một lần trong mỗi lần lặp cross-validation. Từng JSON cũng lưu SHA-256 của tệp nguồn để đối chiếu giữa các máy.
+
+
+## Chạy thực nghiệm mô hình, Ablation và xuất biểu đồ (Phần 1.2.2 & 1.2.3)
+
+Cài đặt thư viện trong môi trường ảo (`.venv`):
+
+```powershell
+pip install -r src/requirements.txt
+```
+
+Chạy toàn bộ thực nghiệm tái lập (13 bộ dữ liệu, $T=100$), nghiên cứu Ablation và xuất 5 biểu đồ:
+
+```powershell
+python -m src.experiments.run_experiments --workers 8
+python -m src.experiments.ablation_study --workers 4
+python -m src.experiments.generate_figures
+```
+
+Kết quả JSON được lưu tại `report/results_summary.json`, `report/ablation_summary.json`, hình ảnh tại `report/figures/`, và báo cáo chi tiết tại `report/section_1_2_2_and_1_2_3.md`.

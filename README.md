@@ -10,7 +10,7 @@ những bài toán mà thuật toán này giải quyết, các hạn chế còn 
 | Phần 1.1.2 (A, B, C) | 24127427 | TODO | 24/11/2026 |
 | Phần 1.1.2 (D) và phần 1.1.3 | 24127441 | TODO | 24/11/2026 |
 | Phần 1.2.1 (B, C) | 24127231 | TODO | 24/11/2026 |
-| Phần 1.2.2 và phần 1.2.3 | 24127300 | TODO | 24/11/2026 |
+| Phần 1.2.2 và phần 1.2.3 | 24127300 | DONE | 24/11/2026 |
 
 *NOTE: Do nhóm trưởng chưa chắc chắn về độ khó của từng đầu việc nên các bạn sau khi 
 nhận nhiệm vụ có thể phản hồi lại giúp mình để được hỗ trợ kịp thời hoặc ưu tiên phân 

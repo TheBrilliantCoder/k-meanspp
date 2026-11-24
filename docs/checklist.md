@@ -78,20 +78,20 @@
   - Weights & Biases là tùy chọn và chưa được tích hợp.
 
 ### 1.2.2. Phân tích kỹ thuật từ mã nguồn
-- [ ] Hoàn thiện *Cài đặt thuật toán* và các mô-đun liên quan.
-- [ ] *Xác định và giải thích các hàm cốt lõi trong mã nguồn*, đối chiếu với mô tả và công thức trong bài báo.
-- [ ] *Chỉ ra các chi tiết cài đặt mà bài báo không nêu rõ* và giải thích cơ sở lý luận của nhóm.
-- [ ] *Phân tích tác động khi chỉnh sửa/loại bỏ thành phần (Ablation/Modification Analysis)*.
+- [x] Hoàn thiện *Cài đặt thuật toán* và các mô-đun liên quan.
+- [x] *Xác định và giải thích các hàm cốt lõi trong mã nguồn*, đối chiếu với mô tả và công thức trong bài báo.
+- [x] *Chỉ ra các chi tiết cài đặt mà bài báo không nêu rõ* và giải thích cơ sở lý luận của nhóm.
+- [x] *Phân tích tác động khi chỉnh sửa/loại bỏ thành phần (Ablation/Modification Analysis)*.
 
 ### 1.2.3. So sánh và phân tích kết quả
 - **Lập bảng so sánh trực diện với kết quả bài báo:**
-  - [ ] Tổng hợp kết quả thực nghiệm của nhóm cạnh kết quả trong bài báo gốc và tính độ lệch tương đối.
-  - [ ] Tính và đối chiếu mức độ cải thiện của `AdaBoost` so với mô hình cơ sở giữa kết quả tái lập và bài báo gốc.
+  - [x] Tổng hợp kết quả thực nghiệm của nhóm cạnh kết quả trong bài báo gốc và tính độ lệch tương đối.
+  - [x] Tính và đối chiếu mức độ cải thiện của `AdaBoost` so với mô hình cơ sở giữa kết quả tái lập và bài báo gốc.
 - **Trực quan hóa kết quả thực nghiệm:**
-  - [ ] Vẽ các biểu đồ phân tích kết quả tương ứng với bài báo.
+  - [x] Vẽ các biểu đồ phân tích kết quả tương ứng với bài báo.
 - **Lý giải nguyên nhân sai khác giữa kết quả tái lập và bài báo gốc:**
-  - [ ] Phân tích nguyên nhân chênh lệch về số liệu trong bảng kết quả.
-  - [ ] Phân tích nguyên nhân khác biệt trên các biểu đồ đã vẽ.
+  - [x] Phân tích nguyên nhân chênh lệch về số liệu trong bảng kết quả.
+  - [x] Phân tích nguyên nhân khác biệt trên các biểu đồ đã vẽ.
 
 ### 1.2.4. Điểm thưởng (Bonus - Tối đa 10% tổng điểm)
 *(Nhóm chọn thực hiện 1 đến 2 hướng dưới đây để lấy trọn điểm thưởng)*

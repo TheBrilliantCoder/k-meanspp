@@ -1,2 +1,7 @@
-# Data preparation requires Python 3.10+ and uses only the standard library.
-# Verified with Python 3.14.6. There are no third-party dependencies.
+# Core dependencies for AdaBoost replication, ablation, and plotting (Python 3.10+)
+numpy>=2.0
+scikit-learn>=1.5
+matplotlib>=3.9
+scipy>=1.13
+# Optional experiment tracking:
+# wandb>=0.18

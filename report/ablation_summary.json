@@ -1,0 +1,153 @@
+{
+  "protocol": {
+    "rounds": 100,
+    "trials_per_dataset": 30,
+    "elapsed_sec": 250.54
+  },
+  "datasets": {
+    "breast-cancer-w": {
+      "classes": 2,
+      "trials": 30,
+      "means": {
+        "baseline_reweight_weighted_q10": 4.82,
+        "ablation_resampling": 4.63,
+        "ablation_uniform_vote": 9.44,
+        "ablation_q5": 4.67,
+        "ablation_exhaustive": 4.72,
+        "dt_unpruned": 3.67,
+        "dt_pruned_0005": 3.67,
+        "dt_pruned_015": 3.48
+      },
+      "stds": {
+        "baseline_reweight_weighted_q10": 2.23,
+        "ablation_resampling": 2.01,
+        "ablation_uniform_vote": 2.76,
+        "ablation_q5": 2.24,
+        "ablation_exhaustive": 2.4,
+        "dt_unpruned": 1.79,
+        "dt_pruned_0005": 1.79,
+        "dt_pruned_015": 2.08
+      }
+    },
+    "cleve": {
+      "classes": 2,
+      "trials": 30,
+      "means": {
+        "baseline_reweight_weighted_q10": 18.58,
+        "ablation_resampling": 18.04,
+        "ablation_uniform_vote": 25.6,
+        "ablation_q5": 17.7,
+        "ablation_exhaustive": 18.37,
+        "dt_unpruned": 20.16,
+        "dt_pruned_0005": 20.16,
+        "dt_pruned_015": 20.26
+      },
+      "stds": {
+        "baseline_reweight_weighted_q10": 7.17,
+        "ablation_resampling": 6.3,
+        "ablation_uniform_vote": 7.37,
+        "ablation_q5": 7.23,
+        "ablation_exhaustive": 6.6,
+        "dt_unpruned": 7.23,
+        "dt_pruned_0005": 7.23,
+        "dt_pruned_015": 6.8
+      }
+    },
+    "iris": {
+      "classes": 3,
+      "trials": 30,
+      "means": {
+        "baseline_reweight_weighted_q10": 4.67,
+        "ablation_resampling": 4.44,
+        "ablation_uniform_vote": 4.67,
+        "ablation_q5": 5.33,
+        "ablation_exhaustive": 6.22,
+        "dt_unpruned": 5.33,
+        "dt_pruned_0005": 5.33,
+        "dt_pruned_015": 5.33
+      },
+      "stds": {
+        "baseline_reweight_weighted_q10": 3.91,
+        "ablation_resampling": 3.98,
+        "ablation_uniform_vote": 4.27,
+        "ablation_q5": 4.35,
+        "ablation_exhaustive": 4.53,
+        "dt_unpruned": 4.99,
+        "dt_pruned_0005": 4.99,
+        "dt_pruned_015": 5.28
+      }
+    },
+    "glass": {
+      "classes": 6,
+      "trials": 30,
+      "means": {
+        "baseline_reweight_weighted_q10": 28.98,
+        "ablation_resampling": 30.39,
+        "ablation_uniform_vote": 30.38,
+        "ablation_q5": 33.33,
+        "ablation_exhaustive": 28.83,
+        "dt_unpruned": 20.77,
+        "dt_pruned_0005": 20.77,
+        "dt_pruned_015": 21.08
+      },
+      "stds": {
+        "baseline_reweight_weighted_q10": 9.11,
+        "ablation_resampling": 7.14,
+        "ablation_uniform_vote": 8.03,
+        "ablation_q5": 8.4,
+        "ablation_exhaustive": 8.53,
+        "dt_unpruned": 7.19,
+        "dt_pruned_0005": 7.19,
+        "dt_pruned_015": 7.26
+      }
+    },
+    "pima-indians-di": {
+      "classes": 2,
+      "trials": 30,
+      "means": {
+        "baseline_reweight_weighted_q10": 25.34,
+        "ablation_resampling": 24.04,
+        "ablation_uniform_vote": 31.11,
+        "ablation_q5": 24.56,
+        "ablation_exhaustive": 24.21,
+        "dt_unpruned": 25.99,
+        "dt_pruned_0005": 25.99,
+        "dt_pruned_015": 26.21
+      },
+      "stds": {
+        "baseline_reweight_weighted_q10": 5.47,
+        "ablation_resampling": 5.22,
+        "ablation_uniform_vote": 4.19,
+        "ablation_q5": 6.17,
+        "ablation_exhaustive": 5.11,
+        "dt_unpruned": 5.36,
+        "dt_pruned_0005": 5.36,
+        "dt_pruned_015": 5.4
+      }
+    },
+    "splice": {
+      "classes": 3,
+      "trials": 30,
+      "means": {
+        "baseline_reweight_weighted_q10": 4.69,
+        "ablation_resampling": 4.54,
+        "ablation_uniform_vote": 6.37,
+        "ablation_q5": 4.69,
+        "ablation_exhaustive": 4.69,
+        "dt_unpruned": 4.62,
+        "dt_pruned_0005": 4.69,
+        "dt_pruned_015": 4.16
+      },
+      "stds": {
+        "baseline_reweight_weighted_q10": 0.83,
+        "ablation_resampling": 0.84,
+        "ablation_uniform_vote": 1.18,
+        "ablation_q5": 0.83,
+        "ablation_exhaustive": 0.83,
+        "dt_unpruned": 1.19,
+        "dt_pruned_0005": 1.2,
+        "dt_pruned_015": 0.82
+      }
+    }
+  }
+}
