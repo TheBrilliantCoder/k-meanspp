@@ -16,6 +16,30 @@ những bài toán mà thuật toán này giải quyết, các hạn chế còn 
 nhận nhiệm vụ có thể phản hồi lại giúp mình để được hỗ trợ kịp thời hoặc ưu tiên phân 
 công các phần việc nhẹ nhàng hơn ở giai đoạn sau.*
 
+## PHÂN CÔNG VIDEO MANIM (PHẦN 1.3)
+
+Video tiếng Anh, khoảng 8:50, đăng YouTube. Kế hoạch chi tiết các mục A–G: [checklist, Phần 1.3](docs/checklist.md#phần-13-video-trực-quan-hóa-manim). Mục A (thiết lập môi trường) đã xong.
+
+| Việc cần làm | Người thực hiện | Tiến độ | Deadline |
+| :--- | :--- | :--- | :--- |
+| Trưởng kịch bản (Mục B): chốt thông điệp chính, ghép lời thoại cả nhóm. Scene 1 (bài toán), Scene 2 (Boost-by-Majority, Bagging), Scene 8 (tài liệu tham khảo) | 24127427 | TODO | 10/12/2026 |
+| Scene 4 (cận lỗi lý thuyết), Scene 5 (AdaBoost.M2), Scene 7 (hạn chế và kết luận). Kiểm tra độ chính xác công thức toàn video | 24127441 | TODO | 10/12/2026 |
+| Thành phần dùng chung (Mục C: bảng màu, font, khối hình, dữ liệu minh họa 2D). Scene 3 (AdaBoost.M1). Kiểm tra mã Manim chạy được từ môi trường sạch | 24127231 | TODO | 10/12/2026 |
+| Scene 6 (kết quả thực nghiệm). AI Voice, phụ đề, nhạc nền, ghép video và đăng YouTube (Mục E, F, G) | 21127300 | TODO | 10/12/2026 |
+
+**Thứ tự thực hiện:**
+1. Mỗi người viết lời thoại cho scene của mình, 24127427 ghép lại; song song, 24127231 làm thành phần dùng chung. Cả nhóm duyệt kịch bản.
+2. 21127300 thử AI Voice sớm trên một scene; nếu không ổn thì chuyển sang tự thu âm ngay.
+3. Tạo giọng đọc cho từng scene trước, người phụ trách scene căn chuyển động theo âm thanh.
+4. Dựng scene song song.
+5. Duyệt chéo: 24127427 ↔ 24127441, 24127231 ↔ 21127300 (công thức, số liệu, trích dẫn, độ rõ chữ).
+6. 21127300 ghép và đăng video sau khi cả nhóm xem bản cuối. Mọi người gửi danh sách công cụ AI đã dùng để đưa vào báo cáo.
+
+**Quy ước mã nguồn:**
+- Mỗi scene một file trong `manim/scenes/`, đặt tên theo số scene: `s01_problem.py`, `s03_adaboost_m1.py`, ...
+- Mã dùng chung đặt trong `manim/common/`, do 24127231 phụ trách; cần sửa thì báo hoặc mở PR cho 24127231.
+- Mỗi người làm trên nhánh riêng và gộp vào `main` qua pull request.
+
 ## CẤU TRÚC DỰ ÁN
 
 ```text

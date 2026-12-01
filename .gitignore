@@ -2,3 +2,6 @@ __pycache__/
 .venv/
 /src/data/cache/
 /src/experiments/output/
+
+# Manim render output
+/manim/media/
