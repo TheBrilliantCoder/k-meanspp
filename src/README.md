@@ -81,4 +81,10 @@ python -m src.experiments.ablation_study --workers 4
 python -m src.experiments.generate_figures
 ```
 
+Tạo lại các bảng so sánh và số liệu tổng hợp của Mục 1.2.3 từ `report/results_summary.json` (in ra Markdown, không tự sửa báo cáo):
+
+```powershell
+python -m src.experiments.summarize_results
+```
+
 Kết quả JSON được lưu tại `report/results_summary.json`, `report/ablation_summary.json`, hình ảnh tại `report/figures/`, và báo cáo chi tiết tại `report/section_1_2_2_and_1_2_3.md`.

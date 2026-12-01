@@ -1,6 +1,6 @@
 # PHẦN 1.2.2 & 1.2.3 — PHÂN TÍCH KỸ THUẬT TỪ MÃ NGUỒN, SO SÁNH VÀ PHÂN TÍCH KẾT QUẢ
 
-*Người thực hiện: 24127300 (dựa trên pipeline dữ liệu và giao thức đánh giá của 24127231)*  
+*Người thực hiện: 21127300 (dựa trên pipeline dữ liệu và giao thức đánh giá của 24127231)*  
 *Bài báo đối chiếu: Yoav Freund & Robert E. Schapire (1996), "Experiments with a New Boosting Algorithm", ICML 1996.*
 
 ---
@@ -39,6 +39,7 @@ Bài báo gốc (ICML 1996) trình bày thuật toán ở mức mã giả và l�
 4. **Hiệu chỉnh ngưỡng tỉa cành cho `DecisionTreeClassifier` thay thế C4.5:**
    - *Vấn đề:* C4.5 dùng tiêu chí Gain Ratio và tỉa cành bi quan (pessimistic error pruning), trong khi `scikit-learn` dùng Entropy/Gini và cost-complexity pruning (`ccp_alpha`). Thử nghiệm hiệu chỉnh cho thấy `ccp_alpha = 0.003` tỉa quá mạnh trên bài toán 26 lớp (`letter-recognit` tăng lỗi cơ sở từ `14.5%` lên `26.3%`).
    - *Giải pháp của nhóm:* Chọn `ccp_alpha = 0.0005` để lỗi cây đơn khớp sát C4.5 trên cả tập nhỏ lẫn tập lớn 26 lớp (`14.48%` so với `13.8%` của C4.5 trên `letter-recognit`).
+   - *Lưu ý về phương pháp:* Giá trị `ccp_alpha = 0.0005` **được chọn dựa trên lỗi kiểm thử (test error)**, bằng cách so sánh với kết quả C4.5 của bài báo. Vì vậy, mức độ khớp giữa cây đơn của nhóm và C4.5 không phải là bằng chứng độc lập cho việc tái lập thành công. Kết quả boosting và bagging dùng cây quyết định có cùng giá trị này nên cũng có thể bị ảnh hưởng gián tiếp.
 5. **Tiền xử lý không rò rỉ dữ liệu (Train-only preprocessing):**
    - Toàn bộ 9 ngưỡng thập phân vị của `Find-Decile`, từ điển giá trị phân loại, trung vị điền thiếu và mã hóa one-hot (+ cột chỉ báo thiếu) cho `DecisionTree` đều được khớp (`fit`) nghiêm ngặt trên `X_train` của từng fold/trial trước khi áp dụng cho `X_test`.
 6. **Bootstrap phân bố nhãn sai nhanh cho Pseudo-loss Bagging:**
@@ -97,6 +98,8 @@ Tất cả các giá trị trong bảng là **tỷ lệ lỗi kiểm thử trung
 
 #### Bảng 1b: Nhóm cây quyết định (`DecisionTree sklearn` tái lập vs. `C4.5` bài báo)
 
+*Lưu ý: `ccp_alpha` được chọn dựa trên lỗi kiểm thử (xem Mục 1.2.2, phần 2, điểm 4), cần tính đến điều này khi đọc mức độ khớp trong bảng.*
+
 | Bộ dữ liệu ($k$) | Base `–` (Ours / Paper) | `boost` (Ours / Paper) | `bag` (Ours / Paper) | $\Delta_{\text{rel}}$ `boost` (%) | $\Delta_{\text{rel}}$ `bag` (%) |
 |---|---:|---:|---:|---:|---:|
 | `iris` (3) | 5.27 / 5.9 | **4.80** / **5.0** | 4.67 / 5.0 | −4.00% | −6.60% |
@@ -153,7 +156,7 @@ Theo cách tính trong Mục 3.4 bài báo gốc, mức độ cải thiện tư�
    - Đây là hai bộ có độ lệch tương đối lớn nhất ở bảng `Find-Decile` (`hypothyroid`: `4.89% → 1.51%` so với `2.2% → 1.0%`; `sick-euthyroid`: `7.46% → 4.71%` so với `5.6% → 3.0%`).
    - *Nguyên nhân cốt lõi:* Cả hai tập tuyến giáp có tỷ lệ lớp bệnh rất nhỏ (~4.8% ở `hypothyroid` và ~9.3% ở `sick-euthyroid`), với ngưỡng chẩn đoán y sinh (như chỉ số TSH, FTI) nằm ở phần đuôi cực trị trên phân vị thứ 90–95%. Do `Find-Decile` chỉ đặt ngưỡng tối đa ở phân vị 90%, thuật toán không thể cắt trực tiếp vào vùng đuôi 95% trong một bước như `FindAttrTest` vét cạn, làm lỗi nền cao hơn; dù vậy AdaBoost.M1 vẫn kết hợp nhiều ngưỡng để kéo lỗi `hypothyroid` xuống `1.51%` (chỉ lệch `0.51 pp`).
 2. **Thay thế Quinlan's C4.5 bằng `scikit-learn DecisionTreeClassifier`:**
-   - Cây CART trong `scikit-learn` chỉ hỗ trợ chia nhị phân trên biến phân loại đã mã hóa one-hot (khác với chia đa nhánh của C4.5 trên `audiology.stand`, `splice`, `hepatitis`), không có cơ chế phân bổ trọng số xác suất cho giá trị thiếu như C4.5 (thay vào đó dùng điền trung vị + cờ báo thiếu), và dùng `ccp_alpha` thay cho tỉa cành bi quan. Điều này làm lỗi cây đơn (`dt_base`) hơi cao hơn C4.5 trên các tập nhiều giá trị thiếu hoặc nhiều biến phân loại (`hepatitis`: `24.32%` vs `21.2%`; `splice`: `7.03%` vs `5.8%`), nhưng sau khi áp dụng AdaBoost.M1, sai lệch giảm xuống dưới `1.5 pp` trên mọi tập (và trùng khớp tới `0.01–0.05 pp` trên `hypothyroid`, `sick-euthyroid`, `pima-indians-di`, `letter-recognit`).
+   - Cây CART trong `scikit-learn` chỉ hỗ trợ chia nhị phân trên biến phân loại đã mã hóa one-hot (khác với chia đa nhánh của C4.5 trên `audiology.stand`, `splice`, `hepatitis`), không có cơ chế phân bổ trọng số xác suất cho giá trị thiếu như C4.5 (thay vào đó dùng điền trung vị + cờ báo thiếu), và dùng `ccp_alpha` thay cho tỉa cành bi quan. Điều này làm lỗi cây đơn (`dt_base`) hơi cao hơn C4.5 trên các tập nhiều giá trị thiếu hoặc nhiều biến phân loại (`hepatitis`: `24.32%` vs `21.2%`; `splice`: `7.03%` vs `5.8%`), nhưng sau khi áp dụng AdaBoost.M1, sai lệch giảm xuống dưới `2 pp` trên mọi tập, lớn nhất là `1.94 pp` trên `glass` (và trùng khớp tới `0.01–0.05 pp` trên `hypothyroid`, `sick-euthyroid`, `pima-indians-di`, `letter-recognit`).
 3. **Khác biệt trên `iris` Bagging (`10.47%` vs `28.4%`) và `satimage` Pseudo-loss Bagging (`53.73%` vs `41.6%`):**
    - Với các bộ học yếu rất đơn giản (`Find-Decile`), chỉ một thay đổi nhỏ về thứ tự phá vỡ đồng hạng (tie-breaking) hoặc bước lượng tử hóa phân vị cũng khiến các cây stump bootstrap chọn thuộc tính hơi khác nhau giữa các fold. Trên `iris`, việc lượng tử hóa thập phân vị giúp các mẫu bootstrap luân phiên cắt trên cả `petal-length` và `petal-width`, vô tình tăng tính đa dạng cho Bagging.
 4. **Cơ chế phân tầng (Stratified CV) và hạt giống ngẫu nhiên cố định:**
