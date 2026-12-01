@@ -7,6 +7,7 @@ Video tiếng Anh, 1920×1080 (16:9), đăng trên YouTube. Kế hoạch và ti�
 | Đường dẫn | Nội dung |
 |---|---|
 | `scenes/` | Mỗi scene một tệp Python |
+| `common/` | Bảng màu, kiểu chữ, thành phần đồ họa và dữ liệu minh họa AdaBoost.M1 |
 | `assets/` | Tài nguyên tự dựng (icon, âm thanh, nhạc nền) |
 | `media/` | Video do Manim sinh ra, không commit |
 | `manim.cfg` | Cấu hình render: 1920×1080, 60 fps |
@@ -39,8 +40,8 @@ Chạy từ thư mục `manim/` để Manim đọc `manim.cfg`:
 
 ```bash
 cd manim
-../.venv/bin/manim render -ql scenes/setup_check.py TextCheck
-../.venv/bin/manim render scenes/setup_check.py TextCheck
+../.venv/bin/python -m manim render -ql scenes/setup_check.py TextCheck FormulaCheck SharedComponentsCheck
+../.venv/bin/python -m manim render scenes/setup_check.py SharedComponentsCheck
 ```
 
 - `-ql`: bản nháp nhanh 854×480, 15 fps.
@@ -49,9 +50,21 @@ cd manim
 
 ## Kiểm tra môi trường
 
-[`scenes/setup_check.py`](scenes/setup_check.py) có hai scene:
+Trên Windows, chạy `../.venv/Scripts/python.exe -m manim` với cùng các tham số. Chạy dưới dạng `python -m manim` từ thư mục `manim/` để Python tìm thấy mô-đun `common`.
+
+[`scenes/setup_check.py`](scenes/setup_check.py) có ba scene kiểm tra.
 
 - `TextCheck`: chữ và hình, không cần LaTeX.
-- `FormulaCheck`: công thức AdaBoost.M1, cần LaTeX. Nếu báo lỗi không tìm thấy `latex`, hãy cài LaTeX ở bước 2.
+- `FormulaCheck`: công thức AdaBoost.M1. Kiểm tra cả `latex` và `dvisvgm` có trong `PATH` sau khi cài LaTeX ở bước 2.
+- `SharedComponentsCheck`: điểm trước và sau khi đổi trọng số, ngưỡng chia, thanh phiếu, nhãn nguồn và vùng phụ đề. Khung nét mờ ở đáy chỉ dùng để kiểm tra bố cục.
 
 Đã kiểm tra `TextCheck` trên Debian 13, Python 3.13.5, Manim 0.22.1: ra video 1920×1080, 60 fps.
+
+Trên Windows 11, môi trường ảo mới với Python 3.14.6 và Manim 0.22.1 đã render `TextCheck` và `FormulaCheck` ở 480p/15 fps, cùng `SharedComponentsCheck` ở 480p/15 fps lẫn 1080p/60 fps. Bản kiểm tra công thức dùng TeX Live 2026 (TinyTeX) với `dvisvgm` 3.6.
+
+## Thành phần dùng chung
+
+- [`common/style.py`](common/style.py) định nghĩa nền, cỡ chữ, màu và vùng phụ đề. Dùng tròn xanh dương cho lớp dương, vuông cam cho lớp âm, vàng nhạt để tô điểm đang giải thích và tím cho đường chia của stump.
+- [`common/visuals.py`](common/visuals.py) cung cấp `weighted_points`, `stump_line`, `vote_bar`, `source_label` và `subtitle_safe_area`. Màu và hình của điểm mã hóa nhãn thật, diện tích mã hóa trọng số.
+- [`common/m1_demo.py`](common/m1_demo.py) tạo 12 điểm bằng seed 24127231, huấn luyện ba stump theo sai số có trọng số và tính điểm bỏ phiếu. Ví dụ hoạt động với các thư viện cài từ `manim/requirements.txt`.
+- [Lời thoại và storyboard Scene 3](scenes/s03_storyboard.md) dùng cùng bộ điểm để chuẩn bị bản dựng.
