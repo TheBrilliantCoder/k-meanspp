@@ -67,4 +67,3 @@ Trên Windows 11, môi trường ảo mới với Python 3.14.6 và Manim 0.22.1
 - [`common/style.py`](common/style.py) định nghĩa nền, cỡ chữ, màu và vùng phụ đề. Dùng tròn xanh dương cho lớp dương, vuông cam cho lớp âm, vàng nhạt để tô điểm đang giải thích và tím cho đường chia của stump.
 - [`common/visuals.py`](common/visuals.py) cung cấp `weighted_points`, `stump_line`, `vote_bar`, `source_label` và `subtitle_safe_area`. Màu và hình của điểm mã hóa nhãn thật, diện tích mã hóa trọng số.
 - [`common/m1_demo.py`](common/m1_demo.py) tạo 12 điểm bằng seed 24127231, huấn luyện ba stump theo sai số có trọng số và tính điểm bỏ phiếu. Ví dụ hoạt động với các thư viện cài từ `manim/requirements.txt`.
-- [Lời thoại và storyboard Scene 3](scenes/s03_storyboard.md) dùng cùng bộ điểm để chuẩn bị bản dựng.
