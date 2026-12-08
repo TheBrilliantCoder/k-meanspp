@@ -1,0 +1,4 @@
+# Manim video code. Install into the project's virtual environment:
+#   pip install -r manim/requirements.txt
+# Also needs a LaTeX distribution for formulas (see manim/README.md).
+manim==0.22.1
