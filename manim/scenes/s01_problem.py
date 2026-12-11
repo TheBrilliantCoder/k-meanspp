@@ -18,6 +18,7 @@ This file also holds the helpers that Scenes 2 and 8 import (colours, timing,
 citation label, fraud data).
 """
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,11 +29,16 @@ from manim import (
 )
 
 # ---------------------------------------------------------------- style
+# Background, font, text colour, MUTED and HIGHLIGHT come from common/style.py,
+# so every scene that imports this file looks the same as Scene 3.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common.style import HIGHLIGHT, MUTED, apply_theme  # noqa: E402
+
+apply_theme()
+
 # Same colour meaning as Figure 1 of the report: orange = fraud, blue = normal.
 FRAUD = "#eb6834"
 NORMAL = "#2a78d6"
-MUTED = "#a6a6a6"
-HIGHLIGHT = "#f2c94c"
 GOOD = "#6fcf97"
 FONT_SIZE = 30
 CITE_SIZE = 20
@@ -209,7 +215,7 @@ class S01Problem(Scene):
         line = rule_line(axes, threshold)
         region = Polygon(axes.c2p(0, threshold), axes.c2p(24, threshold), axes.c2p(24, 50), axes.c2p(0, 50),
                          stroke_width=0, fill_color=FRAUD, fill_opacity=0.14)
-        rule_text = Text(f"rule: amount > {threshold:.0f}M", font_size=FONT_SIZE).next_to(key, DOWN, buff=0.6, aligned_edge=LEFT)
+        rule_text = Text(f"rule:\namount > {threshold:.0f}M", font_size=FONT_SIZE).next_to(key, DOWN, buff=0.6, aligned_edge=LEFT)
         tl.play(Create(line), run_time=1.5)
         tl.play(FadeIn(region), Write(rule_text), run_time=1.2)
         tl.end_beat(self.BEATS["rules"])
@@ -220,7 +226,7 @@ class S01Problem(Scene):
         night = DashedVMobject(Polygon(axes.c2p(0, 10), axes.c2p(5, 10), axes.c2p(5, threshold), axes.c2p(0, threshold),
                                        color=HIGHLIGHT, stroke_width=3), num_dashes=40)
         night_label = Text("night-time fraud", font_size=22, color=HIGHLIGHT).next_to(night, RIGHT, buff=0.15).shift(DOWN * 0.3)
-        error_text = Text(f"test error {pct(test_error)}", font_size=FONT_SIZE, color=HIGHLIGHT).next_to(rule_text, DOWN, buff=0.3, aligned_edge=LEFT)
+        error_text = Text(f"test error\n{pct(test_error)}", font_size=FONT_SIZE, color=HIGHLIGHT).next_to(rule_text, DOWN, buff=0.3, aligned_edge=LEFT)
         tl.play(Create(night), FadeIn(night_label), run_time=1.2)
         tl.play(Write(error_text), run_time=1.0)
         source = cite("Our simulation (seed 7)")

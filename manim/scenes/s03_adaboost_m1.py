@@ -12,9 +12,11 @@ from manim import (
 from common.m1_demo import DecisionStump, ensemble_scores, make_demo_data, run_demo
 from common.style import (
     BACKGROUND, BODY_SIZE, FONT, FOREGROUND, HIGHLIGHT, LABEL_SIZE, MUTED,
-    NEGATIVE, POSITIVE, TITLE_SIZE,
+    NEGATIVE, POSITIVE, TITLE_SIZE, apply_theme,
 )
 from common.visuals import source_label, stump_line, vote_bar, weighted_points
+
+apply_theme()
 
 
 CLASS_COLOR = {1: POSITIVE, -1: NEGATIVE}

@@ -8,8 +8,10 @@ Run from the manim/ folder:
 from manim import DOWN, LEFT, RIGHT, UP, Axes, Create, MathTex, Scene, Square, Text, Transform, VGroup, Write
 
 from common.m1_demo import make_demo_data, run_demo
-from common.style import BACKGROUND, FONT, FOREGROUND, LABEL_SIZE, TITLE_SIZE
+from common.style import BACKGROUND, FONT, FOREGROUND, LABEL_SIZE, TITLE_SIZE, apply_theme
 from common.visuals import source_label, stump_line, subtitle_safe_area, vote_bar, weighted_points
+
+apply_theme()
 
 
 class TextCheck(Scene):
