@@ -57,6 +57,8 @@ Dataset ($k$) & Single & M1 boost & Bagging & $\Delta_{\mathrm{rel}}$ boost & $\
 \end{tabular}
 \caption{scikit-learn tree / C4.5, mean test error (\%) and relative deviations of the ensembles.}
 \label{tab:tree-replication}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize The single scikit-learn tree, AdaBoost, and bagging use \texttt{ccp\_alpha=0.0005}. The team selected this value by comparing benchmark test errors with the published C4.5 results (Section~\ref{sec:replication-code}).}
 \end{table}
 
 The mean absolute gap in AdaBoost error across the 12 shared datasets is 0.60 percentage points for Find-Decile versus FindAttrTest and 0.57 percentage points for the tree versus C4.5. The largest absolute boosting gaps are 1.71 points for the stump on Sick Euthyroid and 1.94 points for the tree on Glass. Relative differences can look large when published errors are small. On Hypothyroid, the stump's $+51.00\%$ deviation corresponds to 0.51 percentage points (1.51\% versus 1.0\%).
@@ -89,7 +91,7 @@ Table~\ref{tab:replication-aggregate} uses the arithmetic mean of the relative e
 \subsection{Plots of the results}
 
 \paragraph{Pseudo-loss and ordinary error.}
-Figure~\ref{fig:rep-pseudoloss} compares the objectives on the six multiclass replication datasets. For Find-Decile boosting, M2 lowered mean error on all six, including a small gain on Iris (5.13\% to 4.93\%). The original FindAttrTest results for Iris favor M1 by 0.1 percentage points. The largest replicated differences occur where the M1 training loop kept only its first stump. On Letter Recognition, M1 returned 92.83\% error and M2 reached 34.95\%. For bagging, pseudo-loss improved three of the six replicated results and worsened the other three. On Audiology, its error rose from 53.50\% to 61.38\%.
+Figure~\ref{fig:rep-pseudoloss} compares the objectives on the six multiclass replication datasets. For Find-Decile boosting, M2 lowered mean error on all six, including a small gain on Iris (5.13\% to 4.93\%). The original FindAttrTest results for Iris favor M1 by 0.1 percentage points. The four largest replicated differences occurred on Glass, Audiology, Satimage, and Letter Recognition, where the ensemble sizes in \path{report/results_summary.json} show that M1 retained a single stump in every trial. On Letter Recognition, M1 returned 92.83\% error and M2 reached 34.95\%. For bagging, pseudo-loss improved three of the six replicated results and worsened the other three. On Audiology, its error rose from 53.50\% to 61.38\%.
 
 \begin{figure}[!htbp]
   \centering
@@ -129,7 +131,9 @@ Figure~\ref{fig:rep-rounds} shows the mean training and test errors and the trai
 \subsection{Explaining the differences}
 
 \paragraph{Search space and tie handling.}
-The limited numeric grid changes which stumps can be selected, and a different stump changes subsequent boosting weights. The ablation on Glass shows that a coarser grid can materially affect held-out error, while the effects differ by dataset. The larger gaps for standalone stumps on the thyroid datasets are compatible with differences in cut selection, missing values, and the input version. The data and runs available here do not isolate those effects. The larger Iris gap for ordinary bagging (10.47\% versus 28.4\%) also shows that the agreement of the final boosted errors does not extend to every benchmark configuration.
+The limited numeric grid changes which stumps can be selected, and a different stump changes subsequent boosting weights. The ablation on Glass shows that a coarser grid can materially affect held-out error, while the effects differ by dataset. The larger gaps for standalone stumps on the thyroid datasets are compatible with differences in cut selection, missing values, and the input version. The data and runs available here do not isolate those effects.
+
+For stump bagging, ordinary-error bagging on Iris reached 10.47\% test error versus 28.4\% in the paper, a difference of $-$17.93 percentage points ($-$63.13\% in relative terms). Pseudo-loss bagging on Satimage reached 53.73\% versus 41.6\%, a difference of +12.13 percentage points (+29.16\% in relative terms). These gaps are larger than the corresponding AdaBoost gaps in Table~\ref{tab:stump-replication}. Differences in candidate thresholds and tie-breaking could change which stumps are selected in bootstrap samples. The available runs do not establish the cause of either bagging gap.
 
 \paragraph{Tree implementation and selection.}
 The binary entropy splits, one-hot encoding, median imputation, and cost-complexity pruning change the partitions and ensemble members compared with C4.5's gain-ratio tests, handling of missing values, and pruning \cite{quinlan1993c45}. This gives plausible mechanisms for the 3.12-point standalone tree gap on Hepatitis and the 1.45-point bagged tree gap on Letter Recognition. The 0.57-point mean absolute gap for boosted trees should be interpreted in light of the test-informed pruning choice in Section~\ref{sec:replication-code}.

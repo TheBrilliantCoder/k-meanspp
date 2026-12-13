@@ -44,12 +44,12 @@ The ablation script \path{src/experiments/ablation_study.py} uses the first 30 s
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth,trim=0 0 0 27bp,clip]{figures/fig5_ablation_study.png}
-  \caption{Ablation of reweighting and resampling, voting, numeric threshold resolution, and tree pruning. Each bar is the mean test error over 30 splits.}
+  \caption{Ablation of reweighting and resampling, voting, numeric threshold resolution, and tree pruning. Each bar is the mean test error over 30 splits. In panel (c), ``Exhaustive (FindAttrTest)'' is the Find-Decile variant that considers every midpoint between consecutive distinct observed training values for each numeric feature.}
   \label{fig:rep-ablation}
 \end{figure}
 
 \begin{itemize}
-\item \textbf{Voting weights.} Uniform voting raised error on five datasets and left Iris at 4.67\%. The largest increases were 7.02 percentage points on Cleveland, 5.77 on Pima, and 4.62 on Breast Cancer Wisconsin. Equal votes give hypotheses with $\epsilon_t$ close to 0.5 the same influence as lower-loss hypotheses.
+\item \textbf{Voting weights.} The uniform-vote variant keeps the training updates based on $\beta_t$ and gives each fitted hypothesis a coefficient of 1 when combining predictions. Uniform voting raised error on five datasets and left Iris at 4.67\%. The largest increases were 7.02 percentage points on Cleveland, 5.77 on Pima, and 4.62 on Breast Cancer Wisconsin. Equal votes give hypotheses with $\epsilon_t$ close to 0.5 the same influence as lower-loss hypotheses.
 \item \textbf{Reweighting and resampling.} Resampling lowered mean error on five datasets, including Pima (25.34\% to 24.04\%), and raised it on Glass (28.98\% to 30.39\%). The changes depend on the dataset and the sampling process.
 \item \textbf{Threshold resolution.} On Glass, $q=5$ raised error from 28.98\% to 33.33\%, and searching all midpoints lowered it to 28.83\%. On Iris, the exhaustive search raised error from 4.67\% to 6.22\%. Splice stayed at 4.69\% for every grid because its features are all categorical.
 \item \textbf{Tree pruning.} The settings 0 and 0.0005 gave the same mean error to two decimals on five datasets. On Splice, the errors for 0, 0.0005, and 0.015 were 4.62\%, 4.69\%, and 4.16\%. Stronger pruning helped on some tasks and increased error on others, including Glass and Pima.
