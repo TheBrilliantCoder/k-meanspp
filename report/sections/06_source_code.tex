@@ -1,0 +1,56 @@
+\section{Technical Analysis of the Source Code (1.2.2)}
+\label{sec:replication-code}
+
+\subsection{Core components in the code}
+
+\paragraph{AdaBoost.M1.}
+\texttt{AdaBoostM1.fit} implements Figure~1 of the paper \cite{freund1996experiments}. It is defined in \path{src/models/adaboost.py}. It starts with $D_1(i)=1/m$, where $m$ is the training set size, and obtains $h_t$ by fitting to weights $D_t$ or to a bootstrap sample drawn under $D_t$. It then evaluates the weighted error $\epsilon_t=\sum_i D_t(i)\mathbf{1}[h_t(x_i)\ne y_i]$ on all training rows in both modes. With $\beta_t=\epsilon_t/(1-\epsilon_t)$, the method multiplies the weights of correctly classified rows by $\beta_t$ and renormalizes. The cumulative score of class $c$ at prediction time is $\sum_t \log(1/\beta_t)\mathbf{1}[h_t(x)=c]$.
+
+\paragraph{AdaBoost.M2.}
+Figure~2 of the paper \cite{freund1996experiments} corresponds to \texttt{AdaBoostM2.fit}. The implementation keeps a dense $m\times k$ array, where $k$ is the number of classes, with zero entries at $(i,y_i)$ and initial mass $1/[m(k-1)]$ at each incorrect label. For each example $x_i$, the weak learner supplies a score $h_t(x_i,c)\in[0,1]$ for class $c$. The update uses
+\[
+  \epsilon_t=\tfrac12\sum_{i,c\ne y_i}D_t(i,c)
+       [1-h_t(x_i,y_i)+h_t(x_i,c)], \qquad
+  D_{t+1}(i,c)\propto D_t(i,c)
+       \beta_t^{[1+h_t(x_i,y_i)-h_t(x_i,c)]/2}.
+\]
+These scores express class plausibility and can sum to a value other than one. The update concentrates weight on labels that the current hypothesis finds difficult to distinguish from $y_i$. The resulting class score is $\sum_t \log(1/\beta_t)h_t(x,c)$. Both methods use \path{staged_predict_indices} to obtain predictions at several checkpoints in one pass through the fitted ensemble.
+
+\paragraph{Find-Decile.}
+In \path{src/models/find_decile.py}, \texttt{FeatureTable} builds candidate thresholds and category lists once per training split. A stump routes rows to a true, false, or missing branch using a numeric threshold $x_j\le v$ or categorical test $x_j=v$. The ordinary-error fitter, \path{fit_error}, chooses each branch's weighted majority label. In \path{fit_pseudoloss}, let $R_{i,y_i}=\sum_{c\ne y_i}D_t(i,c)$ and $R_{i,c}=-D_t(i,c)$ for $c\ne y_i$. For a branch $b$ with rows $S_b$, put $G_{b,c}=\sum_{i\in S_b}R_{i,c}$. The branch's contribution to minimizing pseudo-loss is maximized by setting the score to 1 for positive $G_{b,c}$ and 0 for negative $G_{b,c}$. At a zero margin any score in $[0,1]$ gives the same local objective. The minimum for a fixed test is $\tfrac12(1-\sum_{b,c}\max(0,G_{b,c}))$. This is the signed-weight criterion in Section~3.1 of the paper, implemented using bin aggregates and cumulative sums for numeric cuts. M2's dense arrays cost $O(mk)$ memory for the label-pair weights, compared with $O(m)$ for M1's example weights.
+
+\paragraph{Bagging and trees.}
+The comparison in Section~3.2 of the paper is implemented in \path{src/models/bagging.py} by \texttt{BaggingClassifierScratch}. Each member is trained on an independent uniform bootstrap of $m$ rows or $m(k-1)$ incorrect-label pairs. Ordinary-error models contribute one vote to their predicted class, and pseudo-loss models contribute their class score vectors. All members have equal weight. For trees, \texttt{PrunedDecisionTree} in \path{src/models/decision_tree_wrapper.py} delegates split and pruning logic to scikit-learn. \path{src/experiments/run_experiments.py} ties these components to the data splits and records errors and ensemble sizes.
+
+\subsection{Implementation details the paper does not state}
+
+\begin{itemize}
+\item Both boosting loops stop at $\epsilon_t\geq 0.5-10^{-12}$. At $\epsilon_t=0.5$ the nominal vote is zero and the weight update leaves the distribution unchanged. If the condition occurs on the first round, the implementation keeps that weak hypothesis with a vote of 1 so the predictor still returns its classifications. Later rejected hypotheses are discarded.
+\item At $\epsilon_t\leq10^{-10}$, the code retains the hypothesis, computes a finite vote using $10^{-10}$ in the formula for $\beta_t$, and stops before updating the distribution. This avoids the infinite log vote and degenerate normalizer at exact zero.
+\item \path{_margin_to_plausibility} assigns 0.5 to signed margins within $10^{-15}$ of zero. \texttt{argmax} returns the first class index when final class scores tie, so the loader's sorted class order makes ties deterministic.
+\item \texttt{TrainOnlyPreprocessor} imputes numeric missing values with training medians (or zero for an entirely missing training column). It adds numeric missing indicators for columns with training-time missingness. For each categorical feature, it one-hot encodes the training categories and reserves another column for missing or unseen categories.
+\end{itemize}
+
+\subsection{Rationale behind the design choices}
+
+The decile grid limits candidate counts and enables reuse of train-only bin assignments even as the boosting distribution changes. Bin class totals support evaluation of all selected numeric cuts through prefix sums, avoiding a fresh pass over all rows for each cut. Direct reweighting preserves the full training distribution when optimizing a stump. Resampling represents that same distribution through counts and adds sampling variability. Keeping the representation and the candidate thresholds fixed within each split isolates the influence of changing weights across rounds. Learning feature transformations before the train/test split would let the test features influence thresholds, imputation, or vocabulary.
+
+For ordinary-error bagging, the bootstrap count for a row acts as its fitting weight when training stumps. For pseudo-loss bagging, uniformly drawn pair indices and \texttt{bincount} give the same count distribution as a uniform multinomial draw. For the model comparisons, the team chose \texttt{ccp\_alpha=0.0005} after comparing test errors of candidate tree settings with reported C4.5 results. The standalone tree and both tree ensembles use that value, so the tree branch is a calibrated comparison using the benchmark test errors.
+
+\subsection{Effect of modifying or removing components}
+
+The ablation script \path{src/experiments/ablation_study.py} uses the first 30 splits (three repetitions of stratified 10-fold CV) for each of six datasets and a budget of 100 rounds. The Find-Decile reference uses reweighting, $\log(1/\beta_t)$ voting, and $q=10$ quantile intervals. The study changes one setting at a time and uses M1 on binary tasks and M2 on multiclass tasks. The pruning panel compares three values in a separate M1 tree experiment with weighted resampling. Figure~\ref{fig:rep-ablation} shows the mean test errors.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 27bp,clip]{figures/fig5_ablation_study.png}
+  \caption{Ablation of reweighting and resampling, voting, numeric threshold resolution, and tree pruning. Each bar is the mean test error over 30 splits. In panel (c), ``Exhaustive (FindAttrTest)'' is the Find-Decile variant that considers every midpoint between consecutive distinct observed training values for each numeric feature.}
+  \label{fig:rep-ablation}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Voting weights.} The uniform-vote variant keeps the training updates based on $\beta_t$ and gives each fitted hypothesis a coefficient of 1 when combining predictions. Uniform voting raised error on five datasets and left Iris at 4.67\%. The largest increases were 7.02 percentage points on Cleveland, 5.77 on Pima, and 4.62 on Breast Cancer Wisconsin. Equal votes give hypotheses with $\epsilon_t$ close to 0.5 the same influence as lower-loss hypotheses.
+\item \textbf{Reweighting and resampling.} Resampling lowered mean error on five datasets, including Pima (25.34\% to 24.04\%), and raised it on Glass (28.98\% to 30.39\%). The changes depend on the dataset and the sampling process.
+\item \textbf{Threshold resolution.} On Glass, $q=5$ raised error from 28.98\% to 33.33\%, and searching all midpoints lowered it to 28.83\%. On Iris, the exhaustive search raised error from 4.67\% to 6.22\%. Splice stayed at 4.69\% for every grid because its features are all categorical.
+\item \textbf{Tree pruning.} The settings 0 and 0.0005 gave the same mean error to two decimals on five datasets. On Splice, the errors for 0, 0.0005, and 0.015 were 4.62\%, 4.69\%, and 4.16\%. Stronger pruning helped on some tasks and increased error on others, including Glass and Pima.
+\end{itemize}
