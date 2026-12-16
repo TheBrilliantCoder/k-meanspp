@@ -1,0 +1,213 @@
+{
+  "s01_problem": {
+    "scene": "s01_problem",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s01_problem.mp3",
+    "srt": "assets/subtitles/s01_problem.srt",
+    "duration": 54.19,
+    "word_count": 150,
+    "sentences_detected": 9,
+    "sentences_expected": 9,
+    "beat_durations": {
+      "bank": 4.06,
+      "rules": 7.19,
+      "error": 12.09,
+      "question": 12.45,
+      "paper": 8.47,
+      "message": 9.93
+    },
+    "beat_ends": {
+      "bank": 4.06,
+      "rules": 11.25,
+      "error": 23.34,
+      "question": 35.79,
+      "paper": 44.26,
+      "message": 54.19
+    }
+  },
+  "s02_prior": {
+    "scene": "s02_prior",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s02_prior.mp3",
+    "srt": "assets/subtitles/s02_prior.srt",
+    "duration": 56.74,
+    "word_count": 154,
+    "sentences_detected": 11,
+    "sentences_expected": 11,
+    "beat_durations": {
+      "intro": 3.14,
+      "bbm": 10.09,
+      "gamma": 12.24,
+      "bagging": 14.25,
+      "fraud": 10.74,
+      "table": 6.28
+    },
+    "beat_ends": {
+      "intro": 3.14,
+      "bbm": 13.23,
+      "gamma": 25.47,
+      "bagging": 39.72,
+      "fraud": 50.46,
+      "table": 56.74
+    }
+  },
+  "s03_adaboost_m1": {
+    "scene": "s03_adaboost_m1",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s03_adaboost_m1.mp3",
+    "srt": "assets/subtitles/s03_adaboost_m1.srt",
+    "duration": 123.02,
+    "word_count": 371,
+    "sentences_detected": 35,
+    "sentences_expected": 35,
+    "beat_durations": {
+      "points_and_weights": 14.47,
+      "stump_scan": 6.0,
+      "first_regions": 5.79,
+      "first_mistakes": 2.68,
+      "first_epsilon": 7.82,
+      "first_beta": 3.88,
+      "multiply_weights": 5.77,
+      "normalize_weights": 3.8,
+      "new_weights": 10.89,
+      "round2_split": 4.52,
+      "round2_fixed": 5.19,
+      "round2_epsilon": 5.85,
+      "round3_split": 3.89,
+      "vote_formula": 10.67,
+      "vote_bars": 5.37,
+      "vote_winner": 6.88,
+      "boundary_r1": 6.99,
+      "boundary_r2": 1.97,
+      "boundary_r3": 7.0,
+      "outro": 3.59
+    },
+    "beat_ends": {
+      "points_and_weights": 14.47,
+      "stump_scan": 20.47,
+      "first_regions": 26.26,
+      "first_mistakes": 28.94,
+      "first_epsilon": 36.76,
+      "first_beta": 40.64,
+      "multiply_weights": 46.41,
+      "normalize_weights": 50.21,
+      "new_weights": 61.1,
+      "round2_split": 65.62,
+      "round2_fixed": 70.81,
+      "round2_epsilon": 76.66,
+      "round3_split": 80.55,
+      "vote_formula": 91.22,
+      "vote_bars": 96.59,
+      "vote_winner": 103.47,
+      "boundary_r1": 110.46,
+      "boundary_r2": 112.43,
+      "boundary_r3": 119.43,
+      "outro": 123.02
+    }
+  },
+  "s04_bound": {
+    "scene": "s04_bound",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s04_bound.mp3",
+    "srt": "assets/subtitles/s04_bound.srt",
+    "duration": 39.89,
+    "word_count": 121,
+    "sentences_detected": 7,
+    "sentences_expected": 8,
+    "beat_durations": {
+      "edge": 8.8,
+      "bound": 9.92,
+      "factors": 8.96,
+      "exponential": 6.26,
+      "conditions": 5.95
+    },
+    "beat_ends": {
+      "edge": 8.8,
+      "bound": 18.72,
+      "factors": 27.68,
+      "exponential": 33.94,
+      "conditions": 39.89
+    }
+  },
+  "s05_adaboost_m2": {
+    "scene": "s05_adaboost_m2",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s05_adaboost_m2.mp3",
+    "srt": "assets/subtitles/s05_adaboost_m2.srt",
+    "duration": 66.53,
+    "word_count": 190,
+    "sentences_detected": 14,
+    "sentences_expected": 14,
+    "beat_durations": {
+      "catch": 11.0,
+      "letter": 13.51,
+      "plausibility": 14.05,
+      "pairs": 4.58,
+      "pseudoloss": 7.7,
+      "update": 5.79,
+      "vote": 5.67,
+      "result": 4.23
+    },
+    "beat_ends": {
+      "catch": 11.0,
+      "letter": 24.51,
+      "plausibility": 38.56,
+      "pairs": 43.14,
+      "pseudoloss": 50.84,
+      "update": 56.63,
+      "vote": 62.3,
+      "result": 66.53
+    }
+  },
+  "s07_conclusion": {
+    "scene": "s07_conclusion",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s07_conclusion.mp3",
+    "srt": "assets/subtitles/s07_conclusion.srt",
+    "duration": 42.7,
+    "word_count": 118,
+    "sentences_detected": 8,
+    "sentences_expected": 8,
+    "beat_durations": {
+      "weakness": 3.76,
+      "noise": 6.24,
+      "grow": 9.27,
+      "cleve": 9.15,
+      "brownboost": 5.93,
+      "summary": 8.35
+    },
+    "beat_ends": {
+      "weakness": 3.76,
+      "noise": 10.0,
+      "grow": 19.27,
+      "cleve": 28.42,
+      "brownboost": 34.35,
+      "summary": 42.7
+    }
+  },
+  "s08_references": {
+    "scene": "s08_references",
+    "voice": "en-US-AndrewNeural",
+    "rate": "-5%",
+    "mp3": "assets/voice/s08_references.mp3",
+    "srt": "assets/subtitles/s08_references.srt",
+    "duration": 6.53,
+    "word_count": 18,
+    "sentences_detected": 3,
+    "sentences_expected": 3,
+    "beat_durations": {
+      "list": 5.18,
+      "thanks": 1.35
+    },
+    "beat_ends": {
+      "list": 5.18,
+      "thanks": 6.53
+    }
+  }
+}

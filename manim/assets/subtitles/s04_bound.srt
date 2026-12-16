@@ -1,0 +1,33 @@
+1
+00:00:00,100 --> 00:00:02,376
+How fast does the training error fall?
+
+2
+00:00:02,326 --> 00:00:08,800
+Write each weighted error as one half minus gamma t. Gamma
+t is the edge of h t over random guessing.
+
+3
+00:00:08,800 --> 00:00:18,721
+Freund and Schapire proved that the training error of h
+final is at most the product, over all rounds, of the
+square root of one minus four gamma t squared.
+
+4
+00:00:18,721 --> 00:00:22,497
+Each factor is below one, so every round lowers the bound.
+
+5
+00:00:22,497 --> 00:00:27,682
+In our twelve-point example, three rounds bring it down to
+about zero point three four.
+
+6
+00:00:27,682 --> 00:00:33,945
+If every edge is at least gamma, the bound falls
+exponentially, like e to the minus two gamma squared T.
+
+7
+00:00:33,945 --> 00:00:39,866
+But this needs every epsilon t below one half, and it
+bounds training error, not test error.
