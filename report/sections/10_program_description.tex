@@ -1,5 +1,5 @@
 \section{Program Description}
-The source code is in the repository \yap\ (GitHub link). It has two independent parts: \texttt{src/} for the experiments (Sections 1.2.1--1.2.4) and \texttt{manim/} for the video (Section 1.3). All commands below are run from the root of the repository unless stated otherwise.
+The source code is in the repository \url{https://github.com/TheBrilliantCoder/k-meanspp}. It has two independent parts: \texttt{src/} for the experiments (Sections 1.2.1--1.2.4) and \texttt{manim/} for the video (Section 1.3). All commands below are run from the root of the repository unless stated otherwise.
 
 \subsection{Requirements}
 
@@ -19,12 +19,14 @@ The source code is in the repository \yap\ (GitHub link). It has two independent
 \end{tabularx}
 
 \paragraph{Software.}
+{\sloppy
 \begin{itemize}
   \item Python 3.10 or newer. Both parts share one virtual environment \texttt{.venv} in the repository root.
-  \item Experiments (\texttt{src/requirements.txt}): \texttt{numpy}~$\ge$~2.0, \texttt{scikit-learn}~$\ge$~1.5, \texttt{matplotlib}~$\ge$~3.9, \texttt{scipy}~$\ge$~1.13 and \texttt{pytest}~$\ge$~8. \texttt{wandb} is optional. The data preparation step alone uses only the Python standard library.
-  \item Video (\texttt{manim/requirements.txt}): \texttt{manim==0.22.1}, plus a LaTeX distribution with \texttt{dvisvgm} for formulas (TeX Live on Linux, MiKTeX or TinyTeX on Windows, MacTeX on macOS). No separate FFmpeg is needed: Manim 0.22 encodes video through PyAV.
+  \item Experiments (\path{src/requirements.txt}): \texttt{numpy}~$\ge$~2.0, \texttt{scikit-learn}~$\ge$~1.5, \texttt{matplotlib}~$\ge$~3.9, \texttt{scipy}~$\ge$~1.13 and \texttt{pytest}~$\ge$~8. \texttt{wandb} is optional. The data preparation step alone uses only the Python standard library.
+  \item Video (\path{manim/requirements.txt}): \texttt{manim==0.22.1}, plus a LaTeX distribution with \texttt{dvisvgm} for formulas (TeX Live on Linux, MiKTeX or TinyTeX on Windows, MacTeX on macOS). No separate FFmpeg is needed: Manim 0.22 encodes video through PyAV.
   \item An Internet connection the first time, to download the 13 UCI/OpenML datasets.
 \end{itemize}
+\par}
 
 \paragraph{Installation.}
 \begin{verbatim}
@@ -90,7 +92,7 @@ The first command checks that fonts, LaTeX and the shared components work. \text
 \texttt{scenes/s03\_adaboost\_m1.py} & \texttt{S03AdaBoostM1} \\
 \texttt{scenes/s04\_bound.py} & \texttt{S04Bound} \\
 \texttt{scenes/s05\_adaboost\_m2.py} & \texttt{S05AdaBoostM2} \\
-\textit{Scene 6} & \yap \\
+\texttt{scenes/s06\_experiments.py} & \texttt{S06Experiments} \\
 \texttt{scenes/s07\_conclusion.py} & \texttt{S07Conclusion} \\
 \texttt{scenes/s08\_references.py} & \texttt{S08References} \\
 \bottomrule
@@ -98,4 +100,4 @@ The first command checks that fonts, LaTeX and the shared components work. \text
 \caption{Scene files and the class name to pass to \texttt{manim render}.}
 \end{table}
 
-Scenes 4, 5 and 7 read \texttt{report/results\_summary.json}, so it must exist (it is committed in the repository). If a voice clip \texttt{manim/assets/voice/<scene>.mp3} exists, the scene adds it as its soundtrack. The final video is assembled from the rendered scenes with \yap.
+Scenes 4--7 read \texttt{report/results\_summary.json}, so it must exist (it is committed in the repository). If a voice clip \texttt{manim/assets/voice/<scene>.mp3} exists, the scene adds it as its soundtrack. The final video is assembled from the rendered scenes in DaVinci Resolve Studio.

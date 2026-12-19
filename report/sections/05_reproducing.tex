@@ -1,9 +1,9 @@
-\section{Reproducing the Experiments (1.2.1)}
+\section{Reproducing the Experiments}
 \label{sec:replication}
 
 \subsection{Scope, scale and approach}
 
-We conducted a core replication of the boosting-versus-bagging study in Section~3 of Freund and Schapire \cite{freund1996experiments}. The study evaluates 12 of the 27 benchmarks in the paper's Table~2, covering binary and multiclass tasks, continuous and categorical attributes, missing values, and fixed test sets. We retained the original sample counts for the public versions used here and the paper's budget of 100 ensemble rounds. We reimplemented AdaBoost.M1, AdaBoost.M2, bagging, and the single-attribute learner in Python and NumPy. We used a pruned scikit-learn tree as a practical substitute for C4.5. The scope excludes FindDecRule and the separate USPS nearest-neighbor experiment. The supplementary experiments examine sensitivity to the round budget, four implementation choices, and performance on Waveform, a dataset outside Table~2.
+We conducted a core replication of the boosting-versus-bagging study in Section~3 of Freund and Schapire \cite{freund1996experiments}. The study evaluates 12 of the 27 benchmarks in the paper's Table~2, covering binary and multiclass tasks, continuous and categorical attributes, missing values, and fixed test sets. We retained the original sample counts for the public versions used here and the paper's budget of 100 ensemble rounds. We reimplemented AdaBoost.M1, AdaBoost.M2, bagging, and the single-attribute learner in Python and NumPy. We used a pruned scikit-learn tree as a practical substitute for C4.5. The scope excludes FindDecRule and the separate USPS nearest-neighbor experiment. We chose a core replication because Table~2 carries the paper's main claim, boosting versus bagging across weak learners, and can be checked number by number against the published results; FindDecRule and the USPS study test the same claim with other weak learners and would have needed more implementation time than the project allowed. The supplementary experiments examine sensitivity to the round budget, four implementation choices, and performance on Waveform, a dataset outside Table~2.
 
 \subsection{Data and loading pipeline}
 

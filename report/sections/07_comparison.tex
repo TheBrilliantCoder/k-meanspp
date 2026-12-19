@@ -1,5 +1,5 @@
 \clearpage
-\section{Comparison and Analysis of Results (1.2.3)}
+\section{Comparison and Analysis of Results}
 \label{sec:replication-results}
 
 \subsection{Results side by side with the paper}
@@ -91,7 +91,7 @@ Table~\ref{tab:replication-aggregate} uses the arithmetic mean of the relative e
 \subsection{Plots of the results}
 
 \paragraph{Pseudo-loss and ordinary error.}
-Figure~\ref{fig:rep-pseudoloss} compares the objectives on the six multiclass replication datasets. For Find-Decile boosting, M2 lowered mean error on all six, including a small gain on Iris (5.13\% to 4.93\%). The original FindAttrTest results for Iris favor M1 by 0.1 percentage points. The four largest replicated differences occurred on Glass, Audiology, Satimage, and Letter Recognition, where the ensemble sizes in \path{report/results_summary.json} show that M1 retained a single stump in every trial. On Letter Recognition, M1 returned 92.83\% error and M2 reached 34.95\%. For bagging, pseudo-loss improved three of the six replicated results and worsened the other three. On Audiology, its error rose from 53.50\% to 61.38\%.
+Figure~\ref{fig:rep-pseudoloss} compares the objectives on the six multiclass replication datasets. For Find-Decile boosting, M2 lowered mean error on all six, including a small gain on Iris (5.13\% to 4.93\%). The original FindAttrTest results for Iris favor M1 by 0.1 percentage points. The four largest replicated differences occurred on Glass, Audiology, Satimage, and Letter Recognition, where the ensemble sizes in \path{report/results_summary.json} show that M1 retained a single stump in every trial. On Letter Recognition, M1 returned 92.83\% error and M2 reached 34.95\%. For bagging, pseudo-loss improved four of the six replicated results (Iris, Glass, Splice and Satimage) and worsened the other two (Audiology and Letter Recognition); the published FindAttrTest rows show three improvements and three losses. On Audiology, its error rose from 53.50\% to 61.38\%.
 
 \begin{figure}[!htbp]
   \centering
