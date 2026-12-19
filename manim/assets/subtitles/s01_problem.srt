@@ -1,0 +1,46 @@
+1
+00:00:00,100 --> 00:00:04,061
+Imagine you work at a bank and have to flag fraudulent
+transfers.
+
+2
+00:00:04,011 --> 00:00:08,445
+You only have simple rules of thumb, like large transfers
+are suspicious.
+
+3
+00:00:08,445 --> 00:00:11,247
+Each rule is only a little better than guessing.
+
+4
+00:00:11,247 --> 00:00:23,339
+On our simulated data, the best single rule, flag anything
+above forty million dong, still gets sixteen point five
+percent of transfers wrong, because it misses every fraud
+that happens at night.
+
+5
+00:00:23,339 --> 00:00:25,879
+This raises a question from learning theory.
+
+6
+00:00:25,879 --> 00:00:34,353
+If we can always find a rule that is slightly better than
+chance, can we combine many such rules into one classifier
+that is almost always right?
+
+7
+00:00:34,353 --> 00:00:35,787
+Theory said yes.
+
+8
+00:00:35,787 --> 00:00:44,261
+Whether it works on real data is what Yoav Freund and
+Robert Schapire tested in 1996, with an algorithm called
+AdaBoost.
+
+9
+00:00:44,261 --> 00:00:54,182
+The idea in one sentence: many weak rules, each focusing
+on the mistakes of the ones before it, vote together, with
+weights, to form one strong classifier.

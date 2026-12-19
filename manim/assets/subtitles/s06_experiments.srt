@@ -1,0 +1,47 @@
+1
+00:00:00,100 --> 00:00:01,982
+Now our own experiments.
+
+2
+00:00:01,932 --> 00:00:09,932
+We re-ran the paper's benchmark on twelve of its twenty-seven datasets, with a decision stump and a pruned decision tree as weak learners.
+
+3
+00:00:09,932 --> 00:00:12,537
+Every ensemble gets one hundred rounds.
+
+4
+00:00:12,537 --> 00:00:15,800
+With stumps, boosting cuts the error by about half.
+
+5
+00:00:15,800 --> 00:00:21,287
+Forty-nine point seven percent on average, against fifty point three percent in the paper.
+
+6
+00:00:21,287 --> 00:00:23,813
+Bagging cuts it by only twelve percent.
+
+7
+00:00:23,813 --> 00:00:33,076
+With trees, the two are close: boosting cuts thirty-one percent and bagging twenty-eight percent, since trees are unstable and bagging helps them too.
+
+8
+00:00:33,076 --> 00:00:37,721
+Each dot is one dataset: our AdaBoost error against the published one.
+
+9
+00:00:37,721 --> 00:00:43,497
+They sit close to the diagonal, on average within zero point six percentage points of the paper.
+
+10
+00:00:43,497 --> 00:00:50,800
+The biggest gap is bagged stumps on iris: ten point five percent for us, twenty-eight point four percent in the paper.
+
+11
+00:00:50,800 --> 00:00:56,537
+The paper's splits and seeds are unknown, and our learners are close copies, not exact ones.
+
+12
+00:00:56,537 --> 00:01:02,195
+The paper's main trend holds: boosting helps a simple learner far more than bagging does.

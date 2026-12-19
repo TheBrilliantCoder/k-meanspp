@@ -1,0 +1,38 @@
+1
+00:00:00,100 --> 00:00:03,758
+AdaBoost also has a weakness: it trusts the labels.
+
+2
+00:00:03,708 --> 00:00:05,287
+Back to our fraud data.
+
+3
+00:00:05,287 --> 00:00:09,997
+Twenty-seven transfers, four and a half percent, carry the
+wrong label.
+
+4
+00:00:09,997 --> 00:00:13,103
+No rule can fit them, so their weight keeps growing.
+
+5
+00:00:13,103 --> 00:00:19,274
+After fifty rounds they hold thirty-seven percent of all
+the weight, and later rules bend towards the noise.
+
+6
+00:00:19,274 --> 00:00:28,418
+On the noisy cleve heart data, our test error is lowest
+near twenty rounds, at seventeen point six percent, then
+creeps up to eighteen point nine.
+
+7
+00:00:28,418 --> 00:00:34,353
+BrownBoost, by Freund in 2001, gives up on examples that
+stay wrong for too long.
+
+8
+00:00:34,353 --> 00:00:42,682
+To sum up: many weak classifiers, each focusing on the
+mistakes of the ones before it, vote with weights to form
+one strong classifier.

@@ -1,0 +1,51 @@
+1
+00:00:00,100 --> 00:00:03,139
+AdaBoost builds on two earlier ideas.
+
+2
+00:00:03,089 --> 00:00:08,089
+The first is Boost-by-Majority, by Yoav Freund in 1995.
+
+3
+00:00:08,089 --> 00:00:13,234
+It runs the weak learner many times on reweighted data and
+takes a simple majority vote.
+
+4
+00:00:13,234 --> 00:00:18,787
+It is proven to work, but only if we know in advance how
+much better than chance the weak learner is.
+
+5
+00:00:18,787 --> 00:00:25,471
+That number, gamma, is usually unknown, and rounds that do
+better than gamma bring no extra benefit.
+
+6
+00:00:25,471 --> 00:00:29,826
+The second is Bagging, by Leo Breiman in 1996.
+
+7
+00:00:29,826 --> 00:00:34,721
+It trains the same learner on many random resamples of the
+data and lets them vote.
+
+8
+00:00:34,721 --> 00:00:39,721
+This reduces variance, so it helps unstable learners such
+as decision trees.
+
+9
+00:00:39,721 --> 00:00:42,524
+But it cannot fix a learner that is too simple.
+
+10
+00:00:42,524 --> 00:00:50,458
+On our fraud data, fifty bagged rules still make sixteen
+point five percent errors, because every resample picks
+the same rule.
+
+11
+00:00:50,458 --> 00:00:56,708
+AdaBoost keeps the reweighting, needs no gamma, and weighs
+each vote by how accurate that rule was.

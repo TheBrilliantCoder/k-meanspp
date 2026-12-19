@@ -1,0 +1,157 @@
+1
+00:00:00,100 --> 00:00:04,561
+Let's watch AdaBoost.M1 train on twelve examples with two
+features.
+
+2
+00:00:04,511 --> 00:00:07,761
+Blue circles and orange squares show the two classes.
+
+3
+00:00:07,761 --> 00:00:10,418
+Each marker's area represents its weight.
+
+4
+00:00:10,418 --> 00:00:14,471
+At the start, every example has the same weight, one
+twelfth.
+
+5
+00:00:14,471 --> 00:00:16,932
+Our weak learner is a decision stump.
+
+6
+00:00:16,932 --> 00:00:20,471
+It can split the plane with one horizontal or vertical
+line.
+
+7
+00:00:20,471 --> 00:00:26,261
+The first stump puts everything below this line in the
+orange class and everything above it in the blue class.
+
+8
+00:00:26,261 --> 00:00:28,945
+Two orange squares land on the blue side.
+
+9
+00:00:28,945 --> 00:00:32,484
+The weighted error is the sum of the weights of those two
+mistakes.
+
+10
+00:00:32,484 --> 00:00:36,761
+Since both weigh one twelfth, the first weighted error is
+one sixth.
+
+11
+00:00:36,761 --> 00:00:40,642
+We use that error to calculate beta, which is one fifth
+here.
+
+12
+00:00:40,642 --> 00:00:43,721
+Multiply each correct example's weight by beta.
+
+13
+00:00:43,721 --> 00:00:46,405
+Each wrong example keeps its weight at this step.
+
+14
+00:00:46,405 --> 00:00:50,208
+Then divide all the weights by their new total so they add
+up to one again.
+
+15
+00:00:50,208 --> 00:00:54,287
+After normalization, each mistake carries a quarter of the
+total weight.
+
+16
+00:00:54,287 --> 00:00:56,918
+Each correct example carries one twentieth.
+
+17
+00:00:56,918 --> 00:01:01,103
+The next stump has a stronger incentive to get those two
+squares right.
+
+18
+00:01:01,103 --> 00:01:03,195
+Fit the stump again with the new weights.
+
+19
+00:01:03,195 --> 00:01:05,616
+This time the best split is vertical.
+
+20
+00:01:05,616 --> 00:01:10,813
+It fixes both earlier mistakes, but it puts three orange
+squares on the wrong side.
+
+21
+00:01:10,813 --> 00:01:16,655
+Each of those carries only one twentieth of the weight, so
+the new weighted error is fifteen percent.
+
+22
+00:01:16,655 --> 00:01:20,550
+We repeat the update and fit a third stump on the
+resulting weights.
+
+23
+00:01:20,550 --> 00:01:23,103
+How do we classify a point after training?
+
+24
+00:01:23,103 --> 00:01:28,432
+Each stump predicts a class and gives that class a vote
+equal to the log of one over beta.
+
+25
+00:01:28,432 --> 00:01:31,221
+A smaller weighted error gives a larger vote.
+
+26
+00:01:31,221 --> 00:01:36,589
+For this point, the first and second stumps vote blue, and
+the third votes orange.
+
+27
+00:01:36,589 --> 00:01:39,853
+The blue votes add up to about three point three four.
+
+28
+00:01:39,853 --> 00:01:42,353
+Orange gets about two point zero one.
+
+29
+00:01:42,353 --> 00:01:43,471
+Blue wins.
+
+30
+00:01:43,471 --> 00:01:47,576
+Do the same vote everywhere and you get the ensemble's
+decision boundary.
+
+31
+00:01:47,576 --> 00:01:50,458
+After one round it makes two training mistakes.
+
+32
+00:01:50,458 --> 00:01:52,432
+After two rounds it makes three.
+
+33
+00:01:52,432 --> 00:01:56,800
+After the third round it gets all twelve training points
+right in this example.
+
+34
+00:01:56,800 --> 00:01:59,432
+The error need not drop on every round.
+
+35
+00:01:59,432 --> 00:02:02,984
+Next, we'll look at the theoretical bound on training
+error.
