@@ -1,0 +1,74 @@
+\section{Visualization Video with Manim}
+
+\subsection{Overview}
+The video retells the main idea of the paper~\cite{freund1996experiments} in English for a YouTube audience, in a 16:9 frame at $1920\times1080$ and 60 fps. Its key message is one sentence: \emph{many weak classifiers, each focusing on the mistakes of the ones before it, vote with weights to form a strong classifier.} Every animation is built with Manim Community v0.22.1; no figure from the paper is inserted into the video.
+
+\begin{itemize}
+  \item \textbf{Link:} \url{https://youtu.be/bxPca2bNBy0}
+  \item \textbf{Length:} about 9 minutes, within the required 5--10 minutes.
+  \item \textbf{Hashtags:} \texttt{\#fithcmus \#machinelearning \#ai \#ml}.
+  \item \textbf{Source code:} folder \texttt{manim/}, one Python file per scene in \texttt{manim/scenes/}.
+\end{itemize}
+
+\subsection{Storyline}
+The video follows the same order as Section 1.1.2 of this report, so a reader can watch the video and then read the details here. Table~\ref{tab:manim_scenes} lists the scenes. Durations are the animation lengths set by the \texttt{BEATS} table in each scene file; for Scene~3 the beats are the sentence timestamps of its voice clip.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{c l X c}
+\toprule
+\textbf{Scene} & \textbf{File} & \textbf{Content} & \textbf{Length} \\
+\midrule
+1 & \texttt{s01\_problem.py} & A bank flags fraudulent transfers with one-threshold rules; the best single rule misses every night-time fraud. This leads to the weak-to-strong learning question. & 1:04 \\
+2 & \texttt{s02\_prior.py} & Boost-by-Majority needs the edge $\gamma$ in advance and gives every rule the same vote; bagging 50 rules on the fraud data keeps the same test error. & 1:06 \\
+3 & \texttt{s03\_adaboost\_m1.py} & AdaBoost.M1 round by round on 12 points in 2D: stump, $\varepsilon_t$, $\beta_t = \varepsilon_t/(1-\varepsilon_t)$, reweighting, votes $\log(1/\beta_t)$ and the combined boundary. & 2:04 \\
+4 & \texttt{s04\_bound.py} & Training-error bound $\prod_t \sqrt{1-4\gamma_t^2}$ on the Scene~3 example (0.745, 0.532, 0.343) and on \texttt{breast-cancer-w}, with its conditions. & 0:52 \\
+5 & \texttt{s05\_adaboost\_m2.py} & Why $\varepsilon_t < 1/2$ is hopeless with 26 letters; plausibilities, weights on (example, wrong label) pairs and pseudo-loss on a toy O/Q/C example. & 1:22 \\
+6 & \texttt{s06\_experiments.py} & Our replication of 12 of the paper's 27 datasets with stumps and pruned trees at $T=100$: average error reduction of boosting and bagging over a single stump and tree next to the paper's values, our AdaBoost errors against the published ones (mean gap 0.6 points), and the biggest gap (bagged stumps on Iris, 10.5\% versus 28.4\%). & 1:03 \\
+7 & \texttt{s07\_conclusion.py} & Sensitivity to label noise (flipped labels hold 37\% of the weight after 50 rounds, \texttt{cleve} test error rises after $\sim$20 rounds), BrownBoost, summary. & 0:52 \\
+8 & \texttt{s08\_references.py} & Scrolling list of every source shown in the video. & 0:20 \\
+\bottomrule
+\end{tabularx}
+\caption{Scenes of the video. Lengths come from the \texttt{BEATS} table in each scene file.}
+\label{tab:manim_scenes}
+\end{table}
+
+\subsection{Visual design}
+We aimed for a minimal style in the spirit of 3Blue1Brown: little text on screen, and within a scene each color keeps one meaning. The shared style lives in \texttt{manim/common/}:
+\begin{itemize}
+  \item \texttt{style.py}: dark background, sans-serif font, three text sizes and a reserved band at the bottom of the frame for subtitles. Blue circles are the positive class, orange squares the negative class, pale yellow highlights the point being explained and purple marks the split of a decision stump. The colors come from a color-blind-safe palette and are used in Scenes 3 and 4. \texttt{apply\_theme()} sets the background, font and default text color for every scene. Scenes 1, 2, 5, 6 and 7 take their colors from \texttt{s01\_problem.py}, which draws the fraud example with the colors of Figure~\ref{fig:adaboost_example}: orange for fraud and blue for normal transfers.
+  \item \texttt{visuals.py}: reusable building blocks used by Scene~3: \texttt{weighted\_points} (marker \emph{area} is proportional to the weight $D_t(i)$, so reweighting is seen as points growing or shrinking), \texttt{stump\_line}, \texttt{vote\_bar} (bar length proportional to $\log(1/\beta_t)$), \texttt{source\_label} and \texttt{subtitle\_safe\_area}.
+  \item \texttt{m1\_demo.py}: the 12-point example of Scenes 3--4, generated with seed 24127231.
+\end{itemize}
+Notation on screen matches the description of the proposed method in Section 1.1.2: $D_t$, $h_t$, $\varepsilon_t$, $\beta_t$, $\gamma_t$ and $T$.
+
+\subsection{Academic accuracy}
+No number on screen is typed in by hand:
+\begin{itemize}
+  \item Scenes 1, 2 and 7 regenerate the fraud data of Figure~\ref{fig:adaboost_example} with the same rules, noise level and seeds as the report figure.
+  \item Scenes 3 and 4 train the stumps of the 12-point example in code and compute $\varepsilon_t$, $\beta_t$, $D_t$ and the bound from them (for example $\varepsilon_1 = 1/6$, $\beta_1 = 1/5$, $\varepsilon_2 = 0.15$).
+  \item Scenes 4--7 read the experiment results from \texttt{report/results\_summary.json}, so the video and the comparison of results (Section 1.2.3) use the same numbers. They also check with \texttt{assert} that the computed values match the narration, so a change in the data stops the render instead of contradicting the voice.
+  \item The paper values in Scene~6 are recomputed from the rows of Table~2 for the same 12 datasets, as in Table~\ref{tab:replication-aggregate}. The paper's own averages over all 27 datasets are higher for boosting (55.2\% with FindAttrTest, 24.8\% with C4.5) and differ for bagging (8.4\% and 20.0\%) \cite{freund1996experiments}.
+  \item Every source is shown on screen when it is used (\texttt{source\_label} in Scene~3, \texttt{cite} from \texttt{s01\_problem.py} in the other scenes), and Scene~8 lists all of them at the end.
+\end{itemize}
+
+\subsection{Narration and subtitles}
+\begin{itemize}
+  \item \textbf{Narration:} English AI voice from Microsoft Edge neural text-to-speech through the \texttt{edge-tts} package (voice \texttt{en-US-AndrewNeural}, rate $-5\%$). The script \path{manim/generate_voice.py} holds the narration of every scene, grouped by beat. For each scene it writes the voice clip to \path{manim/assets/voice/}, the subtitle file to \path{manim/assets/subtitles/} and the clip durations to \path{timings.json}.
+  \item \textbf{Sync:} each scene plays its clip with \texttt{add\_voice} and keeps its sentence groups in a \texttt{BEATS} table, so the animation can be synced to the voice without changing the drawing code. Scenes 3 and 6 are already synced: Scene~3 uses the sentence timestamps of its 123.0~s clip, and the beats of Scene~6 add up to 62.5~s for 62.2~s of voice. In the other scenes the beats still hold the planned lengths, which are longer than the clips (for example 64~s of animation for 54.2~s of voice in Scene~1).
+  \item \textbf{Subtitles:} English \texttt{.srt} files, uploaded to YouTube as captions. \path{generate_voice.py} writes them from the same narration script and times them with the sentence boundaries reported by the voice engine. The bottom band of every frame is kept empty so subtitles never cover the animation.
+  \item \textbf{Post-production:} DaVinci Resolve Studio, to join the rendered scenes with the voice and subtitles.
+\end{itemize}
+
+\subsection{Team contribution to the video}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+\textbf{Member} & \textbf{Work on the video} \\
+\midrule
+Trần Nhựt Đăng Khoa (24127427) & Script lead: main message and merging the narration of all members; Scenes 1, 2 and 8. \\
+Võ Duy Lộc (24127441) & Scenes 4, 5 and 7; check of all formulas in the video. \\
+Nguyễn Lê Sang (24127231) & Shared components (palette, fonts, building blocks, 2D example); Scene 3; check that the code runs in a clean environment. \\
+Nguyễn Cát Huy (21127300) & Scene 6; AI voice narration and subtitle files for all scenes (\texttt{generate\_voice.py}); timing of Scene 3 to its voice clip; editing and upload to YouTube. \\
+\bottomrule
+\end{tabularx}

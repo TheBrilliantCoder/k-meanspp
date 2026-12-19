@@ -95,13 +95,13 @@
 
 ### 1.2.4. Điểm thưởng (Bonus - Tối đa 10% tổng điểm)
 *(Nhóm chọn thực hiện 1 đến 2 hướng dưới đây để lấy trọn điểm thưởng)*
-- [ ] **Hướng 1 - Triển khai thuật toán cải tiến:**
+- **Hướng 1 - Triển khai thuật toán cải tiến:**
   - [ ] Cài đặt thuật toán cải tiến từ bài báo *An Adaptive Version of the Boost by Majority Algorithm* (BrownBoost).
   - [ ] Thực nghiệm so sánh hiệu năng và độ ổn định giữa thuật toán cải tiến với `AdaBoost` gốc (đặc biệt trong điều kiện dữ liệu có nhiễu).
-- [ ] **Hướng 2 - Thí nghiệm kiểm chứng hạn chế (Ablation & Stress-test):**
-  - [ ] Thiết kế và chạy thí nghiệm kiểm chứng các hạn chế của `AdaBoost` đã nêu ở Mục 1.1.3 (ví dụ: thử nghiệm với dữ liệu nhiễu nhãn hoặc khảo sát độ nhạy siêu tham số / năng lực của weak learner).
-- [ ] **Hướng 3 - Mở rộng trên bộ dữ liệu mới ngoài bài báo:**
-  - [ ] Áp dụng, đánh giá và phân tích trực quan hoạt động của `AdaBoost` trên một bộ dữ liệu mới ngoài bài báo gốc.
+- **Hướng 2 - Thí nghiệm kiểm chứng hạn chế (Ablation & Stress-test):**
+  - [x] Thiết kế và chạy thí nghiệm kiểm chứng các hạn chế của `AdaBoost` đã nêu ở Mục 1.1.3 (ví dụ: thử nghiệm với dữ liệu nhiễu nhãn hoặc khảo sát độ nhạy siêu tham số / năng lực của weak learner).
+- **Hướng 3 - Mở rộng trên bộ dữ liệu mới ngoài bài báo:**
+  - [x] Áp dụng, đánh giá và phân tích trực quan hoạt động của `AdaBoost` trên một bộ dữ liệu mới ngoài bài báo gốc.
 
 ---
 
@@ -131,39 +131,39 @@
 
 ### B. Kịch bản & Storyboard
 - [x] **Chọn ngôn ngữ thuyết minh:** Tiếng Anh (xem quyết định của nhóm ở trên).
-- [ ] **Chốt thông điệp chính:** Một câu tóm tắt ý tưởng cốt lõi: nhiều bộ phân loại yếu, mỗi bộ tập trung vào lỗi của các bộ trước, bỏ phiếu có trọng số thành bộ phân loại mạnh.
-- [ ] **Viết lời thoại** theo từng scene, thời lượng dự kiến khoảng 9 phút (xem Mục D).
-- [ ] **Vẽ storyboard:** Mỗi đoạn lời thoại ứng với hình ảnh, chuyển động và nguồn cần trích dẫn.
+- [x] **Chốt thông điệp chính:** Một câu tóm tắt ý tưởng cốt lõi: nhiều bộ phân loại yếu, mỗi bộ tập trung vào lỗi của các bộ trước, bỏ phiếu có trọng số thành bộ phân loại mạnh.
+- [x] **Viết lời thoại** theo từng scene, thời lượng dự kiến khoảng 9 phút (xem Mục D).
+- [x] **Vẽ storyboard:** Mỗi đoạn lời thoại ứng với hình ảnh, chuyển động và nguồn cần trích dẫn.
 - [x] **Thống nhất ký hiệu với báo cáo** (Mục 1.1.2 D): $D_t$, $h_t$, $\epsilon_t$, $\beta_t$, $T$. Nhóm đã thống nhất.
-- [ ] **Cả nhóm duyệt kịch bản** trước khi bắt đầu viết mã.
+- [x] **Cả nhóm duyệt kịch bản** trước khi bắt đầu viết mã.
 
 ### C. Thành phần dùng chung
-- [ ] **Phong cách tối giản (tinh thần 3Blue1Brown):** Thống nhất bảng màu, font, cỡ chữ; mỗi màu giữ một ý nghĩa trong suốt video; hạn chế chữ trên màn hình.
-- [ ] **Mô-đun dùng chung:** Điểm dữ liệu 2D có kích thước theo trọng số $D_t(i)$, đường chia của decision stump, thanh trọng số phiếu bầu, nhãn trích dẫn nguồn, vùng an toàn cho phụ đề.
-- [ ] **Dữ liệu minh họa tái lập được:** Tự tạo bộ điểm 2D với seed cố định; tính $\epsilon_t$, $\beta_t$, $D_t$ bằng mã (có thể dùng lại [src/models/](../src/models/)), không nhập tay.
+- [x] **Phong cách tối giản (tinh thần 3Blue1Brown):** Thống nhất bảng màu, font, cỡ chữ; mỗi màu giữ một ý nghĩa trong suốt video; hạn chế chữ trên màn hình.
+- [x] **Mô-đun dùng chung:** Điểm dữ liệu 2D có kích thước theo trọng số $D_t(i)$, đường chia của decision stump, thanh trọng số phiếu bầu, nhãn trích dẫn nguồn, vùng an toàn cho phụ đề.
+- [x] **Dữ liệu minh họa tái lập được:** Tự tạo bộ điểm 2D với seed cố định; tính $\epsilon_t$, $\beta_t$, $D_t$ bằng mã (có thể dùng lại [src/models/](../src/models/)), không nhập tay.
 
 ### D. Dựng scene (mỗi scene một tệp trong `manim/scenes/`)
-- [ ] **Scene 1 - Bài toán & động lực (~1:00):** Ví dụ thực tế tự đưa ra (cùng ví dụ trong báo cáo); câu hỏi PAC: có thể biến bộ học yếu thành bộ học mạnh không?
-- [ ] **Scene 2 - Hướng tiếp cận trước đó (~1:00):** Boost-by-Majority và Bagging: ý tưởng cốt lõi, hạn chế.
-- [ ] **Scene 3 - AdaBoost.M1 (~2:30, trọng tâm):** Chạy từng vòng trên không gian đặc trưng 2D: stump chia dữ liệu, tính $\epsilon_t$, điểm sai tăng trọng số tương đối, tính $\beta_t = \epsilon_t / (1 - \epsilon_t)$, cộng phiếu $\log(1/\beta_t)$, biên quyết định kết hợp thay đổi dần.
-- [ ] **Scene 4 - Bảo đảm lý thuyết (~0:45):** Minh họa cận trên lỗi huấn luyện $\prod_t \sqrt{1 - 4\gamma_t^2}$ với $\gamma_t = 1/2 - \epsilon_t$ giảm theo số vòng, nêu rõ điều kiện áp dụng.
-- [ ] **Scene 5 - AdaBoost.M2 (~1:15):** Vì sao điều kiện $\epsilon_t < 1/2$ khó đạt khi nhiều lớp; ma trận trọng số trên cặp (mẫu, nhãn sai) và pseudo-loss.
-- [ ] **Scene 6 - Thực nghiệm (~1:15):** Vẽ lại biểu đồ bằng Manim từ [results_summary.json](../report/results_summary.json): AdaBoost so với bộ học đơn và Bagging; kết quả nhóm cạnh kết quả bài báo.
-- [ ] **Scene 7 - Hạn chế & kết luận (~0:45):** Độ nhạy với nhiễu, gợi mở BrownBoost, tóm tắt ý tưởng chính.
-- [ ] **Scene 8 - Tài liệu tham khảo (~0:20):** Danh mục nguồn ở cuối video (hoặc trong phần mô tả khi đăng).
+- [x] **Scene 1 - Bài toán & động lực (~1:00):** Ví dụ thực tế tự đưa ra (cùng ví dụ trong báo cáo); câu hỏi PAC: có thể biến bộ học yếu thành bộ học mạnh không?
+- [x] **Scene 2 - Hướng tiếp cận trước đó (~1:00):** Boost-by-Majority và Bagging: ý tưởng cốt lõi, hạn chế.
+- [x] **Scene 3 - AdaBoost.M1 (~2:30, trọng tâm):** Chạy từng vòng trên không gian đặc trưng 2D: stump chia dữ liệu, tính $\epsilon_t$, điểm sai tăng trọng số tương đối, tính $\beta_t = \epsilon_t / (1 - \epsilon_t)$, cộng phiếu $\log(1/\beta_t)$, biên quyết định kết hợp thay đổi dần.
+- [x] **Scene 4 - Bảo đảm lý thuyết (~0:45):** Minh họa cận trên lỗi huấn luyện $\prod_t \sqrt{1 - 4\gamma_t^2}$ với $\gamma_t = 1/2 - \epsilon_t$ giảm theo số vòng, nêu rõ điều kiện áp dụng.
+- [x] **Scene 5 - AdaBoost.M2 (~1:15):** Vì sao điều kiện $\epsilon_t < 1/2$ khó đạt khi nhiều lớp; ma trận trọng số trên cặp (mẫu, nhãn sai) và pseudo-loss.
+- [x] **Scene 6 - Thực nghiệm (~1:15):** Vẽ lại biểu đồ bằng Manim từ [results_summary.json](../report/results_summary.json): AdaBoost so với bộ học đơn và Bagging; kết quả nhóm cạnh kết quả bài báo.
+- [x] **Scene 7 - Hạn chế & kết luận (~0:45):** Độ nhạy với nhiễu, gợi mở BrownBoost, tóm tắt ý tưởng chính.
+- [x] **Scene 8 - Tài liệu tham khảo (~0:20):** Danh mục nguồn ở cuối video (hoặc trong phần mô tả khi đăng).
 
 ### E. Thuyết minh, Phụ đề & Âm thanh
-- [ ] **Thuyết minh bằng AI Voice (tiếng Anh):** Chọn công cụ và giọng đọc, ghi nguồn và điều khoản sử dụng; giọng tự nhiên, rõ ràng, khớp nhịp hình ảnh. Nếu khó thực hiện, chuyển sang tự thu âm.
-- [ ] **Đồng bộ:** Căn thời lượng animation theo lời thoại (tạo âm thanh trước rồi căn theo, hoặc dùng plugin `manim-voiceover`).
-- [ ] **Phụ đề xuyên suốt (bắt buộc):** Khớp lời thoại, đúng chính tả, không che hình; nhúng vào video hoặc đăng kèm tệp `.srt`.
-- [ ] **Nhạc nền (khuyến khích):** Dùng nhạc được phép sử dụng, ghi nguồn; âm lượng không lấn lời thuyết minh.
+- [x] **Thuyết minh bằng AI Voice (tiếng Anh):** Chọn công cụ và giọng đọc, ghi nguồn và điều khoản sử dụng; giọng tự nhiên, rõ ràng, khớp nhịp hình ảnh. Nếu khó thực hiện, chuyển sang tự thu âm.
+- [x] **Đồng bộ:** Căn thời lượng animation theo lời thoại (tạo âm thanh trước rồi căn theo, hoặc dùng plugin `manim-voiceover`).
+- [x] **Phụ đề xuyên suốt (bắt buộc):** Khớp lời thoại, đúng chính tả, không che hình; nhúng vào video hoặc đăng kèm tệp `.srt`.
+- [x] **Nhạc nền (khuyến khích):** Dùng nhạc được phép sử dụng, ghi nguồn; âm lượng không lấn lời thuyết minh.
 
 ### F. Hậu kỳ & Kiểm tra chất lượng
-- [ ] **Ghép video:** Nối scene, ghép âm thanh và phụ đề, xuất bản cuối tối thiểu 1080p.
-- [ ] **Thời lượng:** Bản cuối nằm trong 5–10 phút.
-- [ ] **Chính xác học thuật:** Đối chiếu công thức với bài báo và số liệu với tệp kết quả. Khi so sánh cây quyết định với C4.5, nêu rõ `ccp_alpha` được chọn dựa trên lỗi kiểm thử.
-- [ ] **Hình ảnh & trích dẫn:** Mọi hình do nhóm tự dựng, không chèn hình từ bài báo; nguồn hiện trên màn hình đúng lúc sử dụng.
-- [ ] **Xem duyệt:** Cả nhóm xem toàn bộ trên máy tính và điện thoại: chữ đọc được, âm thanh rõ, phụ đề đúng.
+- [x] **Ghép video:** Nối scene, ghép âm thanh và phụ đề, xuất bản cuối tối thiểu 1080p.
+- [x] **Thời lượng:** Bản cuối nằm trong 5–10 phút.
+- [x] **Chính xác học thuật:** Đối chiếu công thức với bài báo và số liệu với tệp kết quả. Khi so sánh cây quyết định với C4.5, nêu rõ `ccp_alpha` được chọn dựa trên lỗi kiểm thử.
+- [x] **Hình ảnh & trích dẫn:** Mọi hình do nhóm tự dựng, không chèn hình từ bài báo; nguồn hiện trên màn hình đúng lúc sử dụng.
+- [x] **Xem duyệt:** Cả nhóm xem toàn bộ trên máy tính và điện thoại: chữ đọc được, âm thanh rõ, phụ đề đúng.
 
 ### G. Đăng tải & Bàn giao mã nguồn
 - [ ] **Đăng công khai trên YouTube** (chế độ Public), ghi danh mục tài liệu tham khảo trong phần mô tả, kèm hashtag bắt buộc `#fithcmus #machinelearning #ai #ml`.

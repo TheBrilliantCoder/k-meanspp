@@ -1,0 +1,103 @@
+\section{Program Description}
+The source code is in the repository \url{https://github.com/TheBrilliantCoder/k-meanspp}. It has two independent parts: \texttt{src/} for the experiments (Sections 1.2.1--1.2.4) and \texttt{manim/} for the video (Section 1.3). All commands below are run from the root of the repository unless stated otherwise.
+
+\subsection{Requirements}
+
+\paragraph{Project layout.}\mbox{}\par
+\noindent\begin{tabularx}{\linewidth}{l X}
+\toprule
+\textbf{Path} & \textbf{Content} \\
+\midrule
+\texttt{src/data/} & Dataset download and loading (\texttt{datasets.py}); downloaded files are cached in \texttt{src/data/cache/}. \\
+\texttt{src/models/} & AdaBoost.M1 and AdaBoost.M2 (\texttt{adaboost.py}), Bagging, the decision-tree wrapper and the FindAttrTest / Find-Decile weak learners. \\
+\texttt{src/experiments/} & Scripts: \texttt{prepare\_data}, \texttt{run\_experiments}, \texttt{ablation\_study}, \texttt{generate\_figures}, \texttt{summarize\_results}. \\
+\texttt{src/utils/} & Metrics, plotting, the paper's reported numbers and the optional Weights \& Biases logger. \\
+\texttt{src/tests/} & Unit tests of the train/test splits. \\
+\texttt{report/} & Result files (\texttt{results\_summary.json}, \texttt{ablation\_summary.json}) and figures. \\
+\texttt{manim/} & Video: \texttt{scenes/} (one file per scene), \texttt{common/} (shared style and example), \texttt{assets/}, \texttt{manim.cfg}. \\
+\bottomrule
+\end{tabularx}
+
+\paragraph{Software.}
+{\sloppy
+\begin{itemize}
+  \item Python 3.10 or newer. Both parts share one virtual environment \texttt{.venv} in the repository root.
+  \item Experiments (\path{src/requirements.txt}): \texttt{numpy}~$\ge$~2.0, \texttt{scikit-learn}~$\ge$~1.5, \texttt{matplotlib}~$\ge$~3.9, \texttt{scipy}~$\ge$~1.13 and \texttt{pytest}~$\ge$~8. \texttt{wandb} is optional. The data preparation step alone uses only the Python standard library.
+  \item Video (\path{manim/requirements.txt}): \texttt{manim==0.22.1}, plus a LaTeX distribution with \texttt{dvisvgm} for formulas (TeX Live on Linux, MiKTeX or TinyTeX on Windows, MacTeX on macOS). No separate FFmpeg is needed: Manim 0.22 encodes video through PyAV.
+  \item An Internet connection the first time, to download the 13 UCI/OpenML datasets.
+\end{itemize}
+\par}
+
+\paragraph{Installation.}
+\begin{verbatim}
+python3 -m venv .venv
+.venv/bin/pip install -r src/requirements.txt
+.venv/bin/pip install -r manim/requirements.txt
+\end{verbatim}
+On Windows, replace \texttt{.venv/bin/} with \texttt{.venv\textbackslash Scripts\textbackslash}.
+
+\paragraph{Tested environments.}
+\begin{itemize}
+  \item Data pipeline and experiments: Windows 11 x64, Python 3.14.6, Intel Core Ultra 7 155H (16 cores, 22 threads), 31~GiB RAM. The full replication ($T = 100$, 13 datasets) took about 815~s (13.6 minutes) with 8 workers.
+  \item Manim: Debian 13, Python 3.13.5; and Windows 11, Python 3.14.6 with TeX Live 2026 (TinyTeX), \texttt{dvisvgm} 3.6. Both with Manim 0.22.1.
+\end{itemize}
+
+\subsection{Running the experiments}
+The pipeline has four steps; each step writes files that the next one reads.
+
+\paragraph{1. Prepare the data.}
+\begin{verbatim}
+python -m src.experiments.prepare_data iris letter-recognit
+python -m src.experiments.prepare_data
+\end{verbatim}
+The first command prepares two datasets for a quick check; the second prepares all 13. This downloads the source files into \texttt{src/data/cache/}, records their SHA-256, and writes one JSON file per dataset into \texttt{src/experiments/output/} with the fixed train/test indices of every trial: 10 repetitions of stratified 10-fold cross-validation (seeds 24127231--24127240), or 20 runs on the fixed test set for \texttt{letter-recognit} and \texttt{satimage} (seeds 24127231--24127250). \texttt{--cache} and \texttt{--output} change the two folders. The split tests can be run with \texttt{python -m pytest src/tests}.
+
+\paragraph{2. Main replication.}
+\begin{verbatim}
+python -m src.experiments.run_experiments --workers 8
+\end{verbatim}
+Runs AdaBoost.M1, AdaBoost.M2 and Bagging with the three weak learners on all datasets and writes \texttt{report/results\_summary.json}. Useful options: a list of dataset names to run only those, \texttt{--rounds} (default $T = 100$), \texttt{--ccp-alpha} (pruning of the decision tree, default 0.0005), \texttt{--max-trials} for a quick smoke test, and \texttt{--wandb} to log to Weights \& Biases.
+
+\paragraph{3. Ablation study.}
+\begin{verbatim}
+python -m src.experiments.ablation_study --workers 4
+\end{verbatim}
+Writes \texttt{report/ablation\_summary.json}. \texttt{--trials} sets the number of splits per dataset (default 30, i.e.\ $3\times10$-fold CV) and \texttt{--rounds} the number of rounds.
+
+\paragraph{4. Figures and tables.}
+\begin{verbatim}
+python -m src.experiments.generate_figures
+python -m src.experiments.summarize_results
+\end{verbatim}
+The first command draws the five figures of Sections 1.2.3--1.2.4 into \texttt{report/figures/}. The second prints the comparison tables as Markdown from \texttt{results\_summary.json} (\texttt{--output} writes them to a file); it does not edit the report.
+
+\subsection{Rendering the Manim video}
+Run Manim from the \texttt{manim/} folder so it reads \texttt{manim.cfg} ($1920\times1080$, 60 fps) and Python finds the \texttt{common} module:
+\begin{verbatim}
+cd manim
+../.venv/bin/python -m manim render -ql scenes/setup_check.py \
+    TextCheck FormulaCheck SharedComponentsCheck
+../.venv/bin/python -m manim render scenes/s03_adaboost_m1.py S03AdaBoostM1
+\end{verbatim}
+The first command checks that fonts, LaTeX and the shared components work. \texttt{-ql} renders a quick $854\times480$, 15 fps draft; without a quality flag the final $1920\times1080$, 60 fps version is rendered. Videos are written to \texttt{manim/media/videos/<file>/<quality>/}.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{l l}
+\toprule
+\textbf{File} & \textbf{Scene class} \\
+\midrule
+\texttt{scenes/s01\_problem.py} & \texttt{S01Problem} \\
+\texttt{scenes/s02\_prior.py} & \texttt{S02PriorApproaches} \\
+\texttt{scenes/s03\_adaboost\_m1.py} & \texttt{S03AdaBoostM1} \\
+\texttt{scenes/s04\_bound.py} & \texttt{S04Bound} \\
+\texttt{scenes/s05\_adaboost\_m2.py} & \texttt{S05AdaBoostM2} \\
+\texttt{scenes/s06\_experiments.py} & \texttt{S06Experiments} \\
+\texttt{scenes/s07\_conclusion.py} & \texttt{S07Conclusion} \\
+\texttt{scenes/s08\_references.py} & \texttt{S08References} \\
+\bottomrule
+\end{tabular}
+\caption{Scene files and the class name to pass to \texttt{manim render}.}
+\end{table}
+
+Scenes 4--7 read \texttt{report/results\_summary.json}, so it must exist (it is committed in the repository). If a voice clip \texttt{manim/assets/voice/<scene>.mp3} exists, the scene adds it as its soundtrack. The final video is assembled from the rendered scenes in DaVinci Resolve Studio.

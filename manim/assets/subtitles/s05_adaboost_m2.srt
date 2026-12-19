@@ -1,0 +1,65 @@
+1
+00:00:00,100 --> 00:00:03,955
+AdaBoost.M1 has a catch when there are more than two
+classes.
+
+2
+00:00:03,905 --> 00:00:07,484
+Every weak hypothesis still needs an error below one half.
+
+3
+00:00:07,484 --> 00:00:10,997
+With two classes, that is just better than a coin flip.
+
+4
+00:00:10,997 --> 00:00:18,129
+With twenty-six letters, a one-threshold rule can name
+only a few of them, so it is wrong far more than half the
+time.
+
+5
+00:00:18,129 --> 00:00:24,511
+On the letter dataset, our M1 stops after its first round,
+at ninety-three percent test error.
+
+6
+00:00:24,511 --> 00:00:26,839
+AdaBoost.M2 asks for less.
+
+7
+00:00:26,839 --> 00:00:33,747
+Instead of naming one class, the weak hypothesis gives
+every label a plausibility between zero and one.
+
+8
+00:00:33,747 --> 00:00:38,563
+It may say: this is an O or a Q, but surely not a C.
+
+9
+00:00:38,563 --> 00:00:43,142
+The weights now sit on pairs: an example together with one
+of its wrong labels.
+
+10
+00:00:43,142 --> 00:00:47,879
+The pseudo-loss measures how plausible the wrong labels
+look compared with the right one.
+
+11
+00:00:47,879 --> 00:00:50,839
+A rule only needs pseudo-loss below one half.
+
+12
+00:00:50,839 --> 00:00:56,629
+Pairs that still confuse it gain weight, so the next rule
+learns to tell exactly those labels apart.
+
+13
+00:00:56,629 --> 00:01:02,300
+The final vote adds up each label's plausibility, weighted
+by log of one over beta t.
+
+14
+00:01:02,300 --> 00:01:06,497
+On letter, test error drops from ninety-three to
+thirty-five percent.

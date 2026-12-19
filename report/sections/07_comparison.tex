@@ -1,0 +1,142 @@
+\clearpage
+\section{Comparison and Analysis of Results}
+\label{sec:replication-results}
+
+\subsection{Results side by side with the paper}
+
+Tables~\ref{tab:stump-replication} and \ref{tab:tree-replication} compare the archived means at the 100-round budget against Table~2 of Freund and Schapire \cite{freund1996experiments}. Each pair reports the replicated error followed by the published error, both in percent. We compute the signed relative deviation as $\Delta_{\mathrm{rel}}=100(e_{\mathrm{rep}}-e_{\mathrm{paper}})/e_{\mathrm{paper}}$, where a positive value indicates higher replicated error. For the stump comparison we use M1 on binary tasks and M2 on multiclass tasks. A dash indicates an unavailable estimate. Waveform has no published counterpart and is excluded from the aggregate comparisons.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Dataset ($k$) & Single & M1 boost & Error bag & M2 boost & Pseudo-loss bag & $\Delta_{\mathrm{rel}}$ \\
+\midrule
+\texttt{iris} (3) & 33.33 / 35.2 & 5.13 / 4.7 & 10.47 / 28.4 & 4.93 / 4.8 & 7.20 / 7.1 & +2.71\% \\
+\texttt{hepatitis} (2) & 18.30 / 19.7 & 19.10 / 18.6 & 18.00 / 16.8 & -- & -- & +2.69\% \\
+\texttt{glass} (6) & 50.58 / 51.5 & 50.58 / 51.1 & 50.40 / 50.9 & 28.55 / 29.4 & 47.13 / 54.2 & $-$2.89\% \\
+\texttt{audiology.stand} (24) & 53.50 / 53.5 & 53.50 / 53.5 & 53.50 / 53.5 & 22.52 / 23.6 & 61.38 / 65.7 & $-$4.58\% \\
+\texttt{cleve} (2) & 28.36 / 27.8 & 18.91 / 18.8 & 22.83 / 22.4 & -- & -- & +0.59\% \\
+\texttt{breast-cancer-w} (2) & 8.60 / 8.4 & 4.59 / 4.4 & 7.19 / 6.7 & -- & -- & +4.32\% \\
+\texttt{pima-indians-di} (2) & 26.09 / 26.1 & 24.82 / 24.4 & 26.23 / 26.1 & -- & -- & +1.72\% \\
+\texttt{hypothyroid} (2) & 4.89 / 2.2 & 1.51 / 1.0 & 3.21 / 2.2 & -- & -- & +51.00\% \\
+\texttt{sick-euthyroid} (2) & 7.46 / 5.6 & 4.71 / 3.0 & 7.46 / 5.6 & -- & -- & +57.00\% \\
+\texttt{splice} (3) & 36.68 / 37.0 & 9.16 / 9.2 & 36.29 / 35.6 & 4.59 / 4.4 & 34.67 / 33.4 & +4.32\% \\
+\texttt{satimage} (6) & 58.25 / 58.3 & 58.25 / 58.3 & 58.25 / 58.3 & 15.55 / 14.9 & 53.73 / 41.6 & +4.36\% \\
+\texttt{letter-recognit} (26) & 92.83 / 92.9 & 92.83 / 92.9 & 89.44 / 91.9 & 34.95 / 34.1 & 94.55 / 93.7 & +2.49\% \\
+\texttt{waveform} (3) & 43.05 / -- & 19.21 / -- & 42.96 / -- & 15.39 / -- & 38.00 / -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Find-Decile / FindAttrTest, mean test error (\%) and relative deviation of AdaBoost.}
+\label{tab:stump-replication}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset ($k$) & Single & M1 boost & Bagging & $\Delta_{\mathrm{rel}}$ boost & $\Delta_{\mathrm{rel}}$ bag \\
+\midrule
+\texttt{iris} (3) & 5.27 / 5.9 & 4.80 / 5.0 & 4.67 / 5.0 & $-$4.00\% & $-$6.60\% \\
+\texttt{hepatitis} (2) & 24.32 / 21.2 & 14.90 / 16.3 & 16.83 / 17.5 & $-$8.59\% & $-$3.83\% \\
+\texttt{glass} (6) & 31.08 / 31.7 & 20.76 / 22.7 & 22.90 / 25.7 & $-$8.55\% & $-$10.89\% \\
+\texttt{audiology.stand} (24) & 19.96 / 23.1 & 17.07 / 16.2 & 16.98 / 20.1 & +5.37\% & $-$15.52\% \\
+\texttt{cleve} (2) & 25.41 / 26.6 & 20.14 / 21.7 & 18.81 / 20.9 & $-$7.19\% & $-$10.00\% \\
+\texttt{breast-cancer-w} (2) & 5.94 / 5.0 & 3.49 / 3.3 & 3.88 / 3.2 & +5.76\% & +21.25\% \\
+\texttt{pima-indians-di} (2) & 28.85 / 28.4 & 25.68 / 25.7 & 23.84 / 24.4 & $-$0.08\% & $-$2.30\% \\
+\texttt{hypothyroid} (2) & 1.27 / 0.8 & 1.01 / 1.0 & 0.84 / 0.8 & +1.00\% & +5.00\% \\
+\texttt{sick-euthyroid} (2) & 2.92 / 2.2 & 2.11 / 2.1 & 2.05 / 2.1 & +0.48\% & $-$2.38\% \\
+\texttt{splice} (3) & 7.03 / 5.8 & 4.69 / 4.9 & 4.44 / 5.2 & $-$4.29\% & $-$14.62\% \\
+\texttt{satimage} (6) & 15.53 / 14.8 & 8.55 / 8.9 & 9.89 / 10.6 & $-$3.93\% & $-$6.70\% \\
+\texttt{letter-recognit} (26) & 14.48 / 13.8 & 3.35 / 3.3 & 8.25 / 6.8 & +1.52\% & +21.32\% \\
+\texttt{waveform} (3) & 23.87 / -- & 15.15 / -- & 16.17 / -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{scikit-learn tree / C4.5, mean test error (\%) and relative deviations of the ensembles.}
+\label{tab:tree-replication}
+\par\smallskip
+\parbox{\linewidth}{\footnotesize The single scikit-learn tree, AdaBoost, and bagging use \texttt{ccp\_alpha=0.0005}. The team selected this value by comparing benchmark test errors with the published C4.5 results (Section~\ref{sec:replication-code}).}
+\end{table}
+
+The mean absolute gap in AdaBoost error across the 12 shared datasets is 0.60 percentage points for Find-Decile versus FindAttrTest and 0.57 percentage points for the tree versus C4.5. The largest absolute boosting gaps are 1.71 points for the stump on Sick Euthyroid and 1.94 points for the tree on Glass. Relative differences can look large when published errors are small. On Hypothyroid, the stump's $+51.00\%$ deviation corresponds to 0.51 percentage points (1.51\% versus 1.0\%).
+
+Table~\ref{tab:replication-aggregate} uses the arithmetic mean of the relative error reductions $100(e_{\mathrm{single}}-e_{\mathrm{ensemble}})/e_{\mathrm{single}}$ across the 12 shared datasets, with the paper's estimates recomputed from its published rows for this subset. A win or loss requires an absolute difference of at least two percentage points in favor of one method. Smaller differences count as ties. These counts are descriptive.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+    \toprule
+    Comparison & Replication & Paper \\
+    \midrule
+    \multicolumn{3}{@{}l}{Mean relative reduction in test error} \\
+    AdaBoost + stump vs. single stump & 49.69\% & 50.34\% \\
+    Ordinary bagging + stump vs. single stump & 12.09\% & 6.64\% \\
+    AdaBoost + tree vs. single tree & 30.97\% & 22.46\% \\
+    Bagging + tree vs. single tree & 28.44\% & 19.18\% \\
+    \midrule
+    \multicolumn{3}{@{}l}{Win--tie--loss (two percentage points)} \\
+    AdaBoost vs. ordinary bagging (stump) & 9--3--0 & 9--3--0 \\
+    AdaBoost vs. bagging (tree) & 2--10--0 & 3--9--0 \\
+    AdaBoost with stump vs. single tree & 5--5--2 & 4--7--1 \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Aggregate comparisons over the 12 shared datasets. The paper's columns use FindAttrTest and C4.5.}
+  \label{tab:replication-aggregate}
+\end{table}
+
+\subsection{Plots of the results}
+
+\paragraph{Pseudo-loss and ordinary error.}
+Figure~\ref{fig:rep-pseudoloss} compares the objectives on the six multiclass replication datasets. For Find-Decile boosting, M2 lowered mean error on all six, including a small gain on Iris (5.13\% to 4.93\%). The original FindAttrTest results for Iris favor M1 by 0.1 percentage points. The four largest replicated differences occurred on Glass, Audiology, Satimage, and Letter Recognition, where the ensemble sizes in \path{report/results_summary.json} show that M1 retained a single stump in every trial. On Letter Recognition, M1 returned 92.83\% error and M2 reached 34.95\%. For bagging, pseudo-loss improved four of the six replicated results (Iris, Glass, Splice and Satimage) and worsened the other two (Audiology and Letter Recognition); the published FindAttrTest rows show three improvements and three losses. On Audiology, its error rose from 53.50\% to 61.38\%.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 27bp,clip]{figures/fig1_pseudoloss_vs_error.png}
+  \caption{Pseudo-loss versus ordinary error, compared with Figure~3 of the paper. Points above the diagonal favor pseudo-loss.}
+  \label{fig:rep-pseudoloss}
+\end{figure}
+
+\paragraph{Boosting and bagging.}
+Figure~\ref{fig:rep-boosting} follows Figure~4 of the paper and plots the lower test error of the two stump bagging variants on multiclass datasets. This visual comparison and the ordinary-bagging comparison in Table~\ref{tab:replication-aggregate} both give a 9--3--0 record for stump boosting under the two-point rule. With decision trees, most differences are small, with larger gains for boosting on Letter Recognition (3.35\% versus 8.25\%) and Glass (20.76\% versus 22.90\%). Figure~\ref{fig:rep-paper} compares the final AdaBoost errors directly with the published ones.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 27bp,clip]{figures/fig2_boosting_vs_bagging.png}
+  \caption{Boosting versus bagging. Points above the diagonal favor boosting.}
+  \label{fig:rep-boosting}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 27bp,clip]{figures/fig3_replication_vs_paper.png}
+  \caption{Replicated AdaBoost test errors alongside those in Table~2 of Freund and Schapire.}
+  \label{fig:rep-paper}
+\end{figure}
+
+\clearpage
+\paragraph{Round sensitivity.}
+Figure~\ref{fig:rep-rounds} shows the mean training and test errors and the training-error bound for stump boosting, with tree boosting test error for comparison. The code tracks $\prod_{t=1}^{T}\sqrt{1-4(1/2-\epsilon_t)^2}$ for M1 and multiplies that expression by $k-1$ for M2 \cite{freund1996experiments}. The plotted M2 bound is capped at 100\% per trial. It remains at that cap on Glass and Letter Recognition even though both test curves fall substantially. On Cleveland, test error reaches 17.56\% at round 20 and rises to 18.91\% by round 100. This is consistent with some loss of generalization as boosting continues, although the curve alone cannot identify label noise as its cause. The Waveform extension gives 15.39\% test error for boosted Find-Decile, 15.15\% for the boosted tree, and 16.17\% for the bagged tree.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 27bp,clip]{figures/fig4_rounds_sensitivity.png}
+  \caption{Training error, test error, and theoretical training-error bounds at selected round checkpoints.}
+  \label{fig:rep-rounds}
+\end{figure}
+
+\subsection{Explaining the differences}
+
+\paragraph{Search space and tie handling.}
+The limited numeric grid changes which stumps can be selected, and a different stump changes subsequent boosting weights. The ablation on Glass shows that a coarser grid can materially affect held-out error, while the effects differ by dataset. The larger gaps for standalone stumps on the thyroid datasets are compatible with differences in cut selection, missing values, and the input version. The data and runs available here do not isolate those effects.
+
+For stump bagging, ordinary-error bagging on Iris reached 10.47\% test error versus 28.4\% in the paper, a difference of $-$17.93 percentage points ($-$63.13\% in relative terms). Pseudo-loss bagging on Satimage reached 53.73\% versus 41.6\%, a difference of +12.13 percentage points (+29.16\% in relative terms). These gaps are larger than the corresponding AdaBoost gaps in Table~\ref{tab:stump-replication}. Differences in candidate thresholds and tie-breaking could change which stumps are selected in bootstrap samples. The available runs do not establish the cause of either bagging gap.
+
+\paragraph{Tree implementation and selection.}
+The binary entropy splits, one-hot encoding, median imputation, and cost-complexity pruning change the partitions and ensemble members compared with C4.5's gain-ratio tests, handling of missing values, and pruning \cite{quinlan1993c45}. This gives plausible mechanisms for the 3.12-point standalone tree gap on Hepatitis and the 1.45-point bagged tree gap on Letter Recognition. The 0.57-point mean absolute gap for boosted trees should be interpreted in light of the test-informed pruning choice in Section~\ref{sec:replication-code}.
+
+\paragraph{Splits and randomness.}
+The original fold indices, seeds, and implementation tie-breaking are unavailable in the paper. The replication's split assignments can change the composition of small folds, and bootstrap draws can change fitted members even when the test set is fixed. The reported evidence supports the paper's central trends on the shared subset: pseudo-loss generally improves multiclass stump boosting, and boosting offers a larger advantage over bagging for the simpler learner. Fine-grained differences remain specific to the available dataset versions, implementations, and evaluation protocol.
