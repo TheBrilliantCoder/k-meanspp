@@ -180,7 +180,7 @@ class S06Experiments(Scene):
         stats = load_experiment_stats()
 
         heading = Text("Experiments", font_size=34).to_edge(UP, buff=0.38)
-        self.play(FadeIn(heading), run_time=0.5)
+        tl.play(FadeIn(heading), run_time=0.5)
 
         # Beat 1: benchmark setup (12 of 27 UCI datasets + weak learners + T = 100)
         src1 = cite("Our replication (results_summary.json)")
@@ -211,9 +211,9 @@ class S06Experiments(Scene):
             DOWN, aligned_edge=LEFT, buff=0.45
         ).move_to(RIGHT * 3.1 + DOWN * 0.05)
 
-        self.play(FadeIn(src1), FadeIn(grid_title), FadeIn(tiles, lag_ratio=0.05), run_time=1.3)
-        self.play(FadeIn(learner1), FadeIn(learner2), FadeIn(extra), run_time=1.0)
-        self.play(FadeIn(rounds_note), run_time=0.6)
+        tl.play(FadeIn(src1), FadeIn(grid_title), FadeIn(tiles, lag_ratio=0.05), run_time=1.3)
+        tl.play(FadeIn(learner1), FadeIn(learner2), FadeIn(extra), run_time=1.0)
+        tl.play(FadeIn(rounds_note), run_time=0.6)
         tl.end_beat(self.BEATS["setup"])
 
         # Beat 2: decision stump error reduction (AdaBoost 49.7% vs Bagging 12.1%)
@@ -226,12 +226,12 @@ class S06Experiments(Scene):
             stats["fd_bag_ours"], stats["fd_bag_paper"],
         ).move_to(DOWN * 0.15)
 
-        self.play(
+        tl.play(
             FadeOut(left_panel), FadeOut(right_panel), FadeOut(src1),
             FadeIn(src2), FadeIn(sub_err),
             run_time=0.7,
         )
-        self.play(FadeIn(stump_chart), run_time=1.1)
+        tl.play(FadeIn(stump_chart), run_time=1.1)
         tl.end_beat(self.BEATS["stumps"])
 
         # Beat 3: add pruned decision tree comparison (31.0% vs 28.4%)
@@ -240,8 +240,8 @@ class S06Experiments(Scene):
             stats["dt_boost_ours"], stats["dt_boost_paper"],
             stats["dt_bag_ours"], stats["dt_bag_paper"],
         ).move_to(RIGHT * 3.25 + DOWN * 0.15)
-        self.play(stump_chart.animate.move_to(LEFT * 3.25 + DOWN * 0.15), run_time=0.8)
-        self.play(FadeIn(tree_chart), run_time=1.0)
+        tl.play(stump_chart.animate.move_to(LEFT * 3.25 + DOWN * 0.15), run_time=0.8)
+        tl.play(FadeIn(tree_chart), run_time=1.0)
         tl.end_beat(self.BEATS["trees"])
 
         # Beat 4: scatter plot of our AdaBoost error vs paper's published error
@@ -265,9 +265,9 @@ class S06Experiments(Scene):
             Text("across 12 datasets", font_size=18, color=MUTED),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).move_to(RIGHT * 3.8 + UP * 0.2)
 
-        self.play(FadeOut(stump_chart), FadeOut(tree_chart), FadeOut(sub_err), run_time=0.6)
-        self.play(Create(axes), FadeIn(x_lbl), FadeIn(y_lbl), Create(diag), run_time=1.0)
-        self.play(FadeIn(dots, lag_ratio=0.06), FadeIn(diff_card), run_time=1.1)
+        tl.play(FadeOut(stump_chart), FadeOut(tree_chart), FadeOut(sub_err), run_time=0.6)
+        tl.play(Create(axes), FadeIn(x_lbl), FadeIn(y_lbl), Create(diag), run_time=1.0)
+        tl.play(FadeIn(dots, lag_ratio=0.06), FadeIn(diff_card), run_time=1.1)
         tl.end_beat(self.BEATS["scatter"])
 
         # Beat 5: largest gap (bagged stumps on iris: 10.5% vs 28.4%)
@@ -288,10 +288,10 @@ class S06Experiments(Scene):
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.16).move_to(DOWN * 1.65)
         gap_group = VGroup(gap_title, bar_ours, bar_paper, lbl_ours, lbl_paper, val_ours, val_paper, reasons)
 
-        self.play(FadeOut(axes), FadeOut(x_lbl), FadeOut(y_lbl), FadeOut(diag), FadeOut(dots), FadeOut(diff_card), run_time=0.6)
-        self.play(FadeIn(gap_title), FadeIn(bar_ours), FadeIn(lbl_ours), FadeIn(val_ours),
+        tl.play(FadeOut(axes), FadeOut(x_lbl), FadeOut(y_lbl), FadeOut(diag), FadeOut(dots), FadeOut(diff_card), run_time=0.6)
+        tl.play(FadeIn(gap_title), FadeIn(bar_ours), FadeIn(lbl_ours), FadeIn(val_ours),
                   FadeIn(bar_paper), FadeIn(lbl_paper), FadeIn(val_paper), run_time=1.0)
-        self.play(FadeIn(reasons), run_time=0.7)
+        tl.play(FadeIn(reasons), run_time=0.7)
         tl.end_beat(self.BEATS["gap"])
 
         # Beat 6: main takeaway
@@ -301,8 +301,8 @@ class S06Experiments(Scene):
             Text("Strong learner (tree):   boosting ≈ bagging", font_size=24, color=NORMAL),
         ).arrange(DOWN, buff=0.35).move_to(UP * 0.1)
 
-        self.play(FadeOut(gap_group), run_time=0.6)
-        self.play(Write(takeaway[0]), run_time=0.8)
-        self.play(FadeIn(takeaway[1:]), run_time=0.8)
+        tl.play(FadeOut(gap_group), run_time=0.6)
+        tl.play(Write(takeaway[0]), run_time=0.8)
+        tl.play(FadeIn(takeaway[1:]), run_time=0.8)
         tl.end_beat(self.BEATS["takeaway"] - 0.6)
-        self.play(FadeOut(heading), FadeOut(takeaway), FadeOut(src2), run_time=0.6)
+        tl.play(FadeOut(heading), FadeOut(takeaway), FadeOut(src2), run_time=0.6)
